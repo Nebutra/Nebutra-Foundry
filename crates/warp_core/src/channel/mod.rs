@@ -50,12 +50,12 @@ impl Channel {
     /// Returns the CLI command name corresponding to this channel.
     pub fn cli_command_name(&self) -> &'static str {
         match self {
-            Channel::Stable => "oz",
-            Channel::Dev => "oz-dev",
-            Channel::Preview => "oz-preview",
-            Channel::Local => "oz-local",
-            Channel::Integration => "oz-integration",
-            Channel::Oss => "warp-oss",
+            Channel::Stable => "foundry",
+            Channel::Dev => "foundry-dev",
+            Channel::Preview => "foundry-preview",
+            Channel::Local => "foundry-local",
+            Channel::Integration => "foundry-integration",
+            Channel::Oss => "foundry-oss",
         }
     }
 }

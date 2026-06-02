@@ -4,20 +4,20 @@ Version=1.0
 
 Type=Application
 
-Name=Warp
+Name=Nebutra Foundry Dev
 GenericName=TerminalEmulator
 
-Exec=warp-terminal %U
-StartupWMClass=dev.warp.Warp
+Exec=foundry-dev %U
+StartupWMClass=com.nebutra.FoundryDev
 
 Keywords=shell;prompt;command;commandline;cmd;
 
-Icon=dev.warp.Warp
+Icon=com.nebutra.FoundryDev
 
 Categories=System;TerminalEmulator;
 
 # Don't run this application within a terminal.
 Terminal=false
 
-# Register ourselves as the handler for warp:// URLs.
-MimeType=x-scheme-handler/warp;
+# Register ourselves as the handler for foundrydev:// URLs.
+MimeType=x-scheme-handler/foundrydev;

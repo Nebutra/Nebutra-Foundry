@@ -79,7 +79,7 @@ if ($CARGO_PROFILE -eq 'dev') {
 } else {
     $CARGO_TARGET_OUTPUT_DIR = "$CARGO_TARGET_DIR" + '\' + $PLATFORM_TARGET + '\' + "$CARGO_PROFILE"
 }
-$BUNDLE_ID = "dev.warp.$app_name"
+$BUNDLE_ID = "com.nebutra.$app_name"
 
 # Update parameters based on the target release channel.
 #
@@ -90,26 +90,26 @@ $BUNDLE_ID = "dev.warp.$app_name"
 # BINARY_NAME is the desired name of the binary in the final package.
 if ("$CHANNEL" -eq 'local') {
     $WARP_BIN = 'warp'
-    $BINARY_NAME = 'warp.exe'
-    $APP_NAME = 'WarpLocal'
+    $BINARY_NAME = 'foundry-local.exe'
+    $APP_NAME = 'FoundryLocal'
 } elseif ("$CHANNEL" -eq 'dev') {
     $WARP_BIN = 'dev'
-    $BINARY_NAME = 'dev.exe'
-    $APP_NAME = 'WarpDev'
+    $BINARY_NAME = 'foundry-dev.exe'
+    $APP_NAME = 'FoundryDev'
     $FEATURES = "$FEATURES,agent_mode_debug"
 } elseif ("$CHANNEL" -eq 'preview') {
     $WARP_BIN = 'preview'
-    $BINARY_NAME = 'preview.exe'
-    $APP_NAME = 'WarpPreview'
+    $BINARY_NAME = 'foundry-preview.exe'
+    $APP_NAME = 'FoundryPreview'
     $FEATURES = "$FEATURES,preview_channel"
 } elseif ("$CHANNEL" -eq 'stable') {
     $WARP_BIN = 'stable'
-    $BINARY_NAME = 'warp.exe'
-    $APP_NAME = 'Warp'
+    $BINARY_NAME = 'foundry.exe'
+    $APP_NAME = 'Foundry'
 } elseif ("$CHANNEL" -eq 'oss') {
     $WARP_BIN = 'warp-oss'
-    $BINARY_NAME = 'warp-oss.exe'
-    $APP_NAME = 'WarpOss'
+    $BINARY_NAME = 'foundry-oss.exe'
+    $APP_NAME = 'FoundryOss'
     # The OSS channel does not ship Sentry, so drop the crash_reporting feature
     # (which would otherwise pull in the Sentry SDK as a dependency).
     $FEATURES = 'release_bundle,gui'
@@ -122,7 +122,7 @@ if (("$CHANNEL" -eq 'local') -or ("$CHANNEL" -eq 'dev') -or ("$CHANNEL" -eq 'pre
 }
 
 $BINARY_PATH = "$CARGO_TARGET_OUTPUT_DIR\$BINARY_NAME"
-$BUNDLE_ID = "dev.warp.$APP_NAME"
+$BUNDLE_ID = "com.nebutra.$APP_NAME"
 $INSTALLER_OUTPUT_DIR = "$WINDOWS_INSTALLER_DIR\Output"
 $INSTALLER_NAME = "$($APP_NAME)$($FILE_ENDING)"
 $INSTALLER_PATH = "$($INSTALLER_OUTPUT_DIR)\$($INSTALLER_NAME).exe"

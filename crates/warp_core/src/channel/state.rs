@@ -37,7 +37,7 @@ pub struct ChannelState {
 impl ChannelState {
     pub fn init() -> Self {
         let channel = Channel::Oss;
-        let app_id = AppId::new("dev", "warp", "WarpOss");
+        let app_id = AppId::new("com", "nebutra", "FoundryOss");
         Self {
             channel,
             additional_features: Default::default(),
@@ -383,13 +383,13 @@ impl ChannelState {
 
     pub fn url_scheme() -> &'static str {
         match Self::channel() {
-            Channel::Stable => "warp",
-            Channel::Preview => "warppreview",
-            Channel::Dev => "warpdev",
+            Channel::Stable => "foundry",
+            Channel::Preview => "foundrypreview",
+            Channel::Dev => "foundrydev",
             // Dummy value--integration tests shouldn't support URL schemes.
-            Channel::Integration => "warpintegration",
-            Channel::Local => "warplocal",
-            Channel::Oss => "warposs",
+            Channel::Integration => "foundryintegration",
+            Channel::Local => "foundrylocal",
+            Channel::Oss => "foundryoss",
         }
     }
 }

@@ -3,7 +3,7 @@
 ###############################################################################
 
 Summary:     The orchestration platform for cloud agents.
-Name:        oz@@CHANNEL_SUFFIX@@
+Name:        foundry-cli@@CHANNEL_SUFFIX@@
 Version:     @@VERSION@@
 Release:     @@RELEASE@@
 Vendor:      Denver Technologies, Inc.
@@ -54,11 +54,11 @@ Use the CLI to:
 # Populate the buildroot directory with the package contents, in the
 # appropriate locations.
 mkdir -p %{buildroot}
-OPT_DIR="%{prefix}/warpdotdev/%{name}" @@WORKSPACEROOT@@/script/linux/bundle_install %{buildroot}
+OPT_DIR="%{prefix}/nebutra/%{name}" @@WORKSPACEROOT@@/script/linux/bundle_install %{buildroot}
 
 # Set up a symlink from the system's bin dir to our installed executable.
 mkdir -p %{buildroot}%{_bindir}
-ln -s %{prefix}/warpdotdev/%{name}/@@BINARY_NAME@@ %{buildroot}%{_bindir}/@@BINARY_NAME@@
+ln -s %{prefix}/nebutra/%{name}/@@BINARY_NAME@@ %{buildroot}%{_bindir}/@@BINARY_NAME@@
 
 ###############################################################################
 # Files listing - what files will end up in the package?
@@ -66,7 +66,7 @@ ln -s %{prefix}/warpdotdev/%{name}/@@BINARY_NAME@@ %{buildroot}%{_bindir}/@@BINA
 %files
 
 # Most things go into this directory.
-%{prefix}/warpdotdev/%{name}
+%{prefix}/nebutra/%{name}
 
 # We also install a symlink in the system bin directory.
 %{_bindir}/@@BINARY_NAME@@

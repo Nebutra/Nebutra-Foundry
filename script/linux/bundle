@@ -151,31 +151,31 @@ mkdir -p "$OUT_DIR"
 # BINARY_NAME is the desired name of the binary in the final package.
 if [[ $RELEASE_CHANNEL = "local" ]]; then
   WARP_BIN="warp"
-  BINARY_NAME="warp-local"
-  APP_NAME="WarpLocal"
+  BINARY_NAME="foundry-local"
+  APP_NAME="FoundryLocal"
   FEATURES="$FEATURES,agent_mode_debug"
   export HANDLE_MARKDOWN=1
 elif [[ $RELEASE_CHANNEL = "dev" ]]; then
   WARP_BIN="dev"
-  BINARY_NAME="warp-dev"
-  APP_NAME="WarpDev"
+  BINARY_NAME="foundry-dev"
+  APP_NAME="FoundryDev"
   FEATURES="$FEATURES,agent_mode_debug"
   # Enable heap profiling using jemalloc through pprof.
   FEATURES="$FEATURES,jemalloc_pprof"
   export HANDLE_MARKDOWN=1
 elif [[ $RELEASE_CHANNEL = "preview" ]]; then
   WARP_BIN="preview"
-  BINARY_NAME="warp-preview"
-  APP_NAME="WarpPreview"
+  BINARY_NAME="foundry-preview"
+  APP_NAME="FoundryPreview"
   FEATURES="$FEATURES,preview_channel"
 elif [[ $RELEASE_CHANNEL = "stable" ]]; then
   WARP_BIN="stable"
-  BINARY_NAME="warp"
-  APP_NAME="Warp"
+  BINARY_NAME="foundry"
+  APP_NAME="Foundry"
 elif [[ $RELEASE_CHANNEL = "oss" ]]; then
   WARP_BIN="warp-oss"
-  BINARY_NAME="warp-oss"
-  APP_NAME="WarpOss"
+  BINARY_NAME="foundry-oss"
+  APP_NAME="FoundryOss"
   # The OSS channel does not ship Sentry, so drop the crash_reporting feature
   # (which would otherwise pull in the Sentry SDK as a dependency).
   FEATURES="release_bundle"
@@ -183,11 +183,10 @@ fi
 
 # Artifact-specific binary naming
 if [[ "$ARTIFACT" == "cli" ]]; then
-  # For CLI artifacts, use oz instead of warp as the binary name.  The OSS
-  # channel is an exception: its CLI command name is `warp-oss`, matching
-  # `Channel::cli_command_name` in the Rust source.
+  # For CLI artifacts, use Foundry's app-channel binary name. The OSS
+  # channel is the public open-source channel for local preview builds.
   if [[ $RELEASE_CHANNEL != "oss" ]]; then
-    BINARY_NAME="${BINARY_NAME/warp/oz}"
+    BINARY_NAME="${BINARY_NAME/foundry/foundry-cli}"
   fi
 fi
 
@@ -203,7 +202,7 @@ elif [[ "$ARTIFACT" == "app" ]]; then
   fi
 fi
 
-BUNDLE_ID="dev.warp.$APP_NAME"
+BUNDLE_ID="com.nebutra.$APP_NAME"
 EXECUTABLE_PATH="$CARGO_TARGET_OUTPUT_DIR/$WARP_BIN"
 DEBUG_EXECUTABLE_PATH="$EXECUTABLE_PATH.debug"
 

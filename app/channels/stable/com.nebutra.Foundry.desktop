@@ -4,20 +4,20 @@ Version=1.0
 
 Type=Application
 
-Name=WarpPreview
+Name=Nebutra Foundry
 GenericName=TerminalEmulator
 
-Exec=warp-terminal-preview %U
-StartupWMClass=dev.warp.WarpPreview
+Exec=foundry %U
+StartupWMClass=com.nebutra.Foundry
 
 Keywords=shell;prompt;command;commandline;cmd;
 
-Icon=dev.warp.WarpPreview
+Icon=com.nebutra.Foundry
 
 Categories=System;TerminalEmulator;
 
 # Don't run this application within a terminal.
 Terminal=false
 
-# Register ourselves as the handler for warppreview:// URLs.
-MimeType=x-scheme-handler/warppreview;
+# Register ourselves as the handler for foundry:// URLs.
+MimeType=x-scheme-handler/foundry;

@@ -2,6 +2,11 @@
 
 This file provides guidance when working with code in this repository.
 
+Foundry note: Nebutra Foundry is a Startup Agent OS fork built from Warp. Keep
+upstream `warp_*` crate names, protocol names, and technical terms unless a
+reviewed migration plan says otherwise. Product-facing copy, packaging names,
+logos, and channel icons should use Nebutra Foundry branding.
+
 ## Development Commands
 
 ### Build and Run
