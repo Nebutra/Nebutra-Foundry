@@ -208,6 +208,23 @@ fn product_facing_settings_copy_uses_foundry_branding() {
     assert!(include_str!("ai_page.rs").contains("\"Foundry Agent\""));
     assert!(include_str!("warpify_page.rs").contains("Session enhancement"));
     assert!(include_str!("warp_drive_page.rs").contains("Foundry Drive"));
+    assert!(include_str!("about_page.rs").contains("Nebutra Foundry"));
+    assert!(!include_str!("ai_page.rs").contains("Allow the Warp Agent"));
+    assert!(!include_str!("about_page.rs").contains("warp-logo"));
+    assert!(!include_str!("appearance_page.rs").contains("RadioButtonItem::text(\"Warp\")"));
+    assert!(!include_str!("appearance_page.rs").contains("Warp mode"));
+    assert!(!include_str!("appearance_page.rs").contains("restart Warp"));
+    assert!(!include_str!("code_page.rs").contains("Warp can automatically index"));
+    assert!(!include_str!("features_page.rs").contains("\"Warp SSH wrapper\""));
+    assert!(!include_str!("features_page.rs").contains("Make Warp the default terminal"));
+    assert!(!include_str!("features_page.rs").contains("Start Warp at login"));
+    assert!(!include_str!("features_page.rs").contains("desktop notifications from Warp"));
+    assert!(!include_str!("main_page.rs").contains("Relaunch Warp"));
+    assert!(!include_str!("platform/create_api_key_modal.rs").contains("Warp API Key"));
+    assert!(!include_str!("privacy_page.rs").contains("Help improve Warp"));
+    assert!(!include_str!("privacy_page.rs").contains("Read Warp's privacy policy"));
+    assert!(!include_str!("referrals_page.rs").contains("Invite a friend to Warp"));
+    assert!(!include_str!("about_page.rs").contains("Copyright 2026 Warp"));
 }
 
 #[test]
