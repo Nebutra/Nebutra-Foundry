@@ -2,9 +2,10 @@ use pathfinder_geometry::vector::vec2f;
 use warp_core::ui::appearance::Appearance;
 use warp_core::ui::color::blend::Blend as _;
 use warp_core::ui::{self};
+use warpui::assets::asset_cache::AssetSource;
 use warpui::elements::{
-    Align, ChildView, ConstrainedBox, Container, CornerRadius, CrossAxisAlignment, Flex, Icon,
-    MainAxisAlignment, MainAxisSize, MouseStateHandle, ParentElement as _, Radius,
+    Align, CacheOption, ChildView, ConstrainedBox, Container, CornerRadius, CrossAxisAlignment,
+    Flex, Image, MainAxisAlignment, MainAxisSize, MouseStateHandle, ParentElement as _, Radius,
 };
 use warpui::keymap::EditableBinding;
 use warpui::platform::Cursor;
@@ -213,7 +214,13 @@ impl GetStartedView {
             .with_children([
                 Container::new(
                     ConstrainedBox::new(
-                        Icon::new("bundled/svg/warp-logo-neutral.svg", theme.foreground()).finish(),
+                        Image::new(
+                            AssetSource::Bundled {
+                                path: "bundled/png/local.png",
+                            },
+                            CacheOption::BySize,
+                        )
+                        .finish(),
                     )
                     .with_height(40.)
                     .with_width(40.)
@@ -223,7 +230,7 @@ impl GetStartedView {
                 .finish(),
                 appearance
                     .ui_builder()
-                    .paragraph("Welcome to Warp")
+                    .paragraph("Welcome to Nebutra Foundry")
                     .with_style(UiComponentStyles {
                         font_size: Some(20.),
                         ..Default::default()
@@ -233,7 +240,7 @@ impl GetStartedView {
                 Container::new(
                     appearance
                         .ui_builder()
-                        .paragraph("The Agentic Development Environment")
+                        .paragraph("The native Startup Agent OS")
                         .with_style(UiComponentStyles {
                             font_size: Some(14.),
                             font_family_id: Some(appearance.monospace_font_family()),

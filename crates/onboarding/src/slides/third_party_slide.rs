@@ -146,7 +146,7 @@ impl ThirdPartySlide {
             .finish();
 
         let subtitle = FormattedTextElement::from_str(
-            "Select defaults for using agents like Claude Code, Codex, and Gemini.",
+            "Select defaults for using local and cloud agents in Foundry.",
             appearance.ui_font_family(),
             16.,
         )

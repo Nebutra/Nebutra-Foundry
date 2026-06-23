@@ -75,15 +75,9 @@ impl IntentionSlide {
     fn render_header(&self, appearance: &Appearance) -> Box<dyn Element> {
         let theme = appearance.theme();
 
-        let logo_fill = internal_colors::fg_overlay_4(theme);
-        let logo = ConstrainedBox::new(Icon::WarpLogoLight.to_warpui_icon(logo_fill).finish())
-            .with_width(64.)
-            .with_height(64.)
-            .finish();
-
         let title = appearance
             .ui_builder()
-            .paragraph("Welcome to Warp")
+            .paragraph("Welcome to Nebutra Foundry")
             .with_style(UiComponentStyles {
                 font_size: Some(36.),
                 font_weight: Some(Weight::Medium),
@@ -93,7 +87,7 @@ impl IntentionSlide {
             .finish();
 
         let subtitle = FormattedTextElement::from_str(
-            "How do you want to work?",
+            "How should Foundry support your founder workflow?",
             appearance.ui_font_family(),
             16.,
         )
@@ -109,9 +103,7 @@ impl IntentionSlide {
         Flex::column()
             .with_main_axis_size(MainAxisSize::Min)
             .with_cross_axis_alignment(CrossAxisAlignment::Start)
-            // Offset icon built in padding to left align icon with title.
-            .with_child(Container::new(logo).with_margin_left(-7.).finish())
-            .with_child(Container::new(title).with_margin_top(11.).finish())
+            .with_child(title)
             .with_child(Container::new(subtitle).with_margin_top(16.).finish())
             .finish()
     }
@@ -240,7 +232,7 @@ impl IntentionSlide {
         };
 
         let description = FormattedTextElement::from_str(
-            "An agent-first experience with best in class terminal support. Get terminal and agent driven development AI features like:",
+            "An agent-first workspace for startup execution. Get terminal-native founder workflow features like:",
             appearance.ui_font_family(),
             14.,
         )
@@ -360,7 +352,7 @@ impl IntentionSlide {
             .finish();
 
         let description = FormattedTextElement::from_str(
-            "A modern terminal optimized for speed, context, and control without AI.",
+            "A fast terminal workspace optimized for speed, context, and control without agent assistance.",
             appearance.ui_font_family(),
             14.,
         )
@@ -401,7 +393,7 @@ impl IntentionSlide {
 
         let new_settings_modes = FeatureFlag::OpenWarpNewSettingsModes.is_enabled();
         let next_text = if !new_settings_modes && selected_index == 1 {
-            "Get Warping"
+            "Start Foundry"
         } else {
             "Next"
         };

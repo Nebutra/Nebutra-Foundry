@@ -32,7 +32,7 @@ const SUBSCRIBE_ITEMS: &[&str] = &[
     "Access to Reload credits and volume-based discounts",
     "Extended cloud agents access",
     "Highest codebase indexing limits",
-    "Unlimited Warp Drive objects and collaboration",
+    "Unlimited Foundry Drive objects and collaboration",
     "Private email support",
     "Unlimited cloud conversation storage",
 ];
@@ -123,8 +123,8 @@ impl FreeUserNoAiSlide {
             appearance,
             0,
             Icon::Code2,
-            "Agent driven development with Warp's built-in agent",
-            "Iterate, plan, and build with Oz: Warp's built-in agent. Available locally or in the cloud.",
+            "Agent driven execution with Foundry's built-in agent",
+            "Iterate, plan, and build with Foundry agents. Available locally or in the cloud.",
             agent_price_badge.to_string(),
             true, // badge is green
             self.agent_mouse_state.clone(),
@@ -136,7 +136,7 @@ impl FreeUserNoAiSlide {
             1,
             Icon::Terminal,
             "Classic terminal with third-party agents",
-            "A modern terminal that supports third-party agents (Claude Code, Codex, Gemini CLI) and classic terminal workflows.",
+            "A modern terminal that supports local agents and classic terminal workflows.",
             "Free".to_string(),
             false, // badge is gray
             self.classic_terminal_mouse_state.clone(),
@@ -318,7 +318,7 @@ impl FreeUserNoAiSlide {
             self.next_button.render(
                 appearance,
                 button::Params {
-                    content: button::Content::Label("Get Warping".into()),
+                    content: button::Content::Label("Start Foundry".into()),
                     theme: &button::themes::Primary,
                     options: button::Options {
                         keystroke: Some(enter),
@@ -370,7 +370,7 @@ impl FreeUserNoAiSlide {
         let text_sub = internal_colors::text_sub(theme, internal_colors::neutral_2(theme));
 
         let title = FormattedTextElement::from_str(
-            "Subscribe to access agent driven development in Warp.",
+            "Subscribe to access agent driven development in Nebutra Foundry.",
             ui_font_family,
             24.,
         )

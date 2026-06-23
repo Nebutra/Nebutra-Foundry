@@ -63,6 +63,16 @@ impl WarpServerConfig {
             iap_config: None,
         }
     }
+
+    pub fn nebutra_production() -> Self {
+        Self {
+            server_root_url: "https://app.nebutra.com".into(),
+            rtc_server_url: "wss://rtc.app.nebutra.com/graphql/v2".into(),
+            session_sharing_server_url: Some("wss://sessions.app.nebutra.com".into()),
+            firebase_auth_api_key: "".into(),
+            iap_config: None,
+        }
+    }
 }
 
 #[derive(Debug, Deserialize, Serialize)]
@@ -81,6 +91,13 @@ impl OzConfig {
         Self {
             oz_root_url: "https://oz.warp.dev".into(),
             workload_audience_url: None,
+        }
+    }
+
+    pub fn nebutra_production() -> Self {
+        Self {
+            oz_root_url: "https://app.nebutra.com".into(),
+            workload_audience_url: Some("https://app.nebutra.com".into()),
         }
     }
 }
