@@ -178,7 +178,7 @@ pub(crate) trait CliAgentPluginManager: Send + Sync {
         false
     }
 
-    /// Install the Warp notification plugin.
+    /// Install the Foundry notification plugin.
     /// Default returns an error — only agents with `can_auto_install() == true` should override.
     async fn install(&self) -> Result<(), PluginInstallError> {
         Err(PluginInstallError {
@@ -187,7 +187,7 @@ pub(crate) trait CliAgentPluginManager: Send + Sync {
         })
     }
 
-    /// Update the Warp notification plugin to the latest version.
+    /// Update the Foundry notification plugin to the latest version.
     /// Default returns an error — only agents with `can_auto_install() == true` should override.
     async fn update(&self) -> Result<(), PluginInstallError> {
         Err(PluginInstallError {
@@ -198,12 +198,12 @@ pub(crate) trait CliAgentPluginManager: Send + Sync {
 
     /// Toast message shown after a successful auto-install.
     fn install_success_message(&self) -> &'static str {
-        "Warp plugin installed. Please restart the session to activate."
+        "Foundry plugin installed. Please restart the session to activate."
     }
 
     /// Toast message shown after a successful auto-update.
     fn update_success_message(&self) -> &'static str {
-        "Warp plugin updated. Please restart the session to activate."
+        "Foundry plugin updated. Please restart the session to activate."
     }
 
     /// Manual installation instructions for the modal UI.

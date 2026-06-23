@@ -38,6 +38,9 @@ mod experiments;
 mod external_secrets;
 #[cfg(target_family = "wasm")]
 mod font_fallback;
+mod foundry_branding;
+#[cfg(test)]
+mod foundry_branding_tests;
 mod global_resource_handles;
 mod gpu_state;
 mod input_classifier;

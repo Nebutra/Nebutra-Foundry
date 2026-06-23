@@ -230,8 +230,8 @@ begin
     end;
   end;
 
-  { After a successful install, write a helper script for running the Warp CLI. }
-  { We use this to add a "warp-" prefix (e.g. "warp-preview.cmd" vs. "preview.exe") }
+  { After a successful install, write a helper script for running the Foundry CLI. }
+  { The OSS helper name should match the Foundry executable branding. }
   if CurStep = ssPostInstall then begin
     { Add Foundry to PATH if requested }
     if IsTaskSelected('addToPath') then
@@ -246,7 +246,7 @@ begin
 #if ReleaseChannel == "stable"
     CmdScriptName := 'oz.cmd'
 #elif ReleaseChannel == "oss"
-    CmdScriptName := 'warp-oss.cmd';
+    CmdScriptName := 'foundry-oss.cmd';
 #else
     CmdScriptName := 'oz-{#ReleaseChannel}.cmd';
 #endif

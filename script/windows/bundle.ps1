@@ -107,7 +107,7 @@ if ("$CHANNEL" -eq 'local') {
     $BINARY_NAME = 'foundry.exe'
     $APP_NAME = 'Foundry'
 } elseif ("$CHANNEL" -eq 'oss') {
-    $WARP_BIN = 'warp-oss'
+    $WARP_BIN = 'foundry-oss'
     $BINARY_NAME = 'foundry-oss.exe'
     $APP_NAME = 'FoundryOss'
     # The OSS channel does not ship Sentry, so drop the crash_reporting feature

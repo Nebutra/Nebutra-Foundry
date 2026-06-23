@@ -18,6 +18,7 @@ use crate::ai::blocklist::inline_action::inline_action_icons::icon_size;
 use crate::appearance::Appearance;
 use crate::code::editor::view::CodeEditorView;
 use crate::code::editor_management::CodeSource;
+use crate::foundry_branding;
 use crate::search::files::icon::icon_from_file_path;
 use crate::search::ItemHighlightState;
 use crate::ui_components::blended_colors;
@@ -255,7 +256,7 @@ fn render_linked_code_block_internal(
             let open_button = render_button(
                 appearance,
                 Icon::LinkExternal,
-                "Open in Warp",
+                foundry_branding::OPEN_IN_PRODUCT_TEXT,
                 mouse_handles.open_button,
                 code_clone.clone(),
                 on_open,

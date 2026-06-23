@@ -173,7 +173,7 @@ elif [[ $RELEASE_CHANNEL = "stable" ]]; then
   BINARY_NAME="foundry"
   APP_NAME="Foundry"
 elif [[ $RELEASE_CHANNEL = "oss" ]]; then
-  WARP_BIN="warp-oss"
+  WARP_BIN="foundry-oss"
   BINARY_NAME="foundry-oss"
   APP_NAME="FoundryOss"
   # The OSS channel does not ship Sentry, so drop the crash_reporting feature

@@ -4,6 +4,7 @@ use warpui::keymap::Keystroke;
 use warpui::AppContext;
 
 use crate::ai::agent_tips::AITip;
+use crate::foundry_branding;
 
 /// A cloud mode tip with text and optional link.
 #[derive(Clone, Debug)]
@@ -93,7 +94,7 @@ pub fn get_cloud_mode_tips() -> Vec<CloudModeTip> {
             Some("https://docs.warp.dev/agent-platform/cloud-agents/platform"),
         ),
         CloudModeTip::new(
-            "Fork a completed Oz cloud agent session into Warp to continue the work locally.",
+            foundry_branding::AMBIENT_AGENT_FORK_TO_PRODUCT_TEXT,
             Some("https://docs.warp.dev/agent-platform/cloud-agents/viewing-cloud-agent-runs"),
         ),
         CloudModeTip::new(
@@ -117,7 +118,7 @@ pub fn get_cloud_mode_tips() -> Vec<CloudModeTip> {
             Some("https://docs.warp.dev/agent-platform/capabilities/mcp"),
         ),
         CloudModeTip::new(
-            "Use `oz agent run` to kick off tasks without opening the Warp terminal.",
+            foundry_branding::AMBIENT_AGENT_RUN_WITHOUT_TERMINAL_TEXT,
             Some("https://docs.warp.dev/agent-platform/cloud-agents/platform"),
         ),
         CloudModeTip::new(

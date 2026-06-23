@@ -404,26 +404,26 @@ const AGENT_MODE_AI_DISABLED_AUTODETECTION_DISABLED_HINT_TEXT: &str = "Run comma
 
 // Rotating hint text options for new Agent Mode conversations
 const AGENT_MODE_HINT_OPTIONS: &[&str] = &[
-    "Warp anything e.g. Deploy my React app to Vercel and set up environment variables",
-    "Warp anything e.g. Help me debug why my Python tests are failing in CI",
-    "Warp anything e.g. Set up a new microservice with Docker and create the deployment pipeline",
-    "Warp anything e.g. Find and fix the memory leak in my Node.js application",
-    "Warp anything e.g. Create a backup script for my PostgreSQL database and schedule it",
-    "Warp anything e.g. Help me migrate my data from MySQL to PostgreSQL",
-    "Warp anything e.g. Set up monitoring and alerts for my AWS infrastructure",
-    "Warp anything e.g. Build a REST API for my mobile app using FastAPI",
-    "Warp anything e.g. Help me optimize my SQL queries that are running slowly",
-    "Warp anything e.g. Create a GitHub Actions workflow to automatically deploy on merge",
-    "Warp anything e.g. Set up Redis caching for my web application",
-    "Warp anything e.g. Help me troubleshoot why my Kubernetes pods keep crashing",
-    "Warp anything e.g. Build a data pipeline to process CSV files and load them into BigQuery",
-    "Warp anything e.g. Set up SSL certificates and configure HTTPS for my domain",
-    "Warp anything e.g. Help me refactor this legacy code to use modern design patterns",
-    "Warp anything e.g. Create unit tests for my authentication service",
-    "Warp anything e.g. Set up log aggregation with ELK stack for my distributed system",
-    "Warp anything e.g. Help me implement OAuth2 authentication in my Express.js app",
-    "Warp anything e.g. Optimize my Docker images to reduce build times and size",
-    "Warp anything e.g. Set up A/B testing infrastructure for my web application",
+    "Ask Foundry to deploy my React app to Vercel and set up environment variables",
+    "Ask Foundry to help me debug why my Python tests are failing in CI",
+    "Ask Foundry to set up a new microservice with Docker and create the deployment pipeline",
+    "Ask Foundry to find and fix the memory leak in my Node.js application",
+    "Ask Foundry to create a backup script for my PostgreSQL database and schedule it",
+    "Ask Foundry to help me migrate my data from MySQL to PostgreSQL",
+    "Ask Foundry to set up monitoring and alerts for my AWS infrastructure",
+    "Ask Foundry to build a REST API for my mobile app using FastAPI",
+    "Ask Foundry to help me optimize my SQL queries that are running slowly",
+    "Ask Foundry to create a GitHub Actions workflow to automatically deploy on merge",
+    "Ask Foundry to set up Redis caching for my web application",
+    "Ask Foundry to help me troubleshoot why my Kubernetes pods keep crashing",
+    "Ask Foundry to build a data pipeline to process CSV files and load them into BigQuery",
+    "Ask Foundry to set up SSL certificates and configure HTTPS for my domain",
+    "Ask Foundry to help me refactor this legacy code to use modern design patterns",
+    "Ask Foundry to create unit tests for my authentication service",
+    "Ask Foundry to set up log aggregation with ELK stack for my distributed system",
+    "Ask Foundry to help me implement OAuth2 authentication in my Express.js app",
+    "Ask Foundry to optimize my Docker images to reduce build times and size",
+    "Ask Foundry to set up A/B testing infrastructure for my web application",
 ];
 
 fn get_agent_mode_new_conversation_hint_text() -> &'static str {
@@ -1798,7 +1798,7 @@ pub fn init(app: &mut AppContext) {
 
     app.register_editable_bindings([EditableBinding::new(
         "input:insert_network_logging_workflow",
-        "Show Warp network log",
+        "Show Foundry network log",
         WorkspaceAction::OpenNetworkLogPane,
     )
     .with_enabled(|| ContextFlag::NetworkLogConsole.is_enabled())]);
@@ -5900,7 +5900,7 @@ impl Input {
             }
             (InputType::AI, _) => {
                 // Follow the `agent_indicator` pattern (see `app/src/tab.rs`):
-                //  * `None` (no conversation, empty, passive, or untitled) => new conversation => "Warp anything"
+                //  * `None` (no conversation, empty, passive, or untitled) => new conversation => "Ask Foundry..."
                 //  * `InProgress`                                           => agent running    => "Steer"
                 //  * Any other status                                       => finished         => "Ask a follow up"
                 match self

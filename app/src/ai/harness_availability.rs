@@ -13,6 +13,7 @@ use warpui::{Entity, ModelContext, RequestState, SingletonEntity};
 use crate::ai::harness_display;
 use crate::auth::auth_manager::{AuthManager, AuthManagerEvent};
 use crate::auth::AuthStateProvider;
+use crate::foundry_branding;
 use crate::network::{NetworkStatus, NetworkStatusEvent, NetworkStatusKind};
 use crate::report_error;
 use crate::server::retry_strategies::{
@@ -47,7 +48,7 @@ pub struct HarnessAvailability {
 fn default_harnesses() -> Vec<HarnessAvailability> {
     vec![HarnessAvailability {
         harness: Harness::Oz,
-        display_name: "Warp".to_string(),
+        display_name: foundry_branding::PRODUCT_SHORT_NAME.to_string(),
         enabled: true,
         available_models: vec![],
     }]

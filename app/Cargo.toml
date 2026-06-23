@@ -1,6 +1,6 @@
 [package]
 authors = ["Nebutra contributors", "Warp Team <dev@warp.dev>"]
-default-run = "warp-oss"
+default-run = "foundry-oss"
 description = "The open-source Startup Agent OS for founders and early teams"
 edition = "2021"
 autobins = false
@@ -18,7 +18,7 @@ path = "src/lib.rs"
 # flag overrides). Otherwise these binaries are exactly identical to our main binary.
 
 [[bin]]
-name = "warp-oss"
+name = "foundry-oss"
 path = "src/bin/oss.rs"
 test = false
 
@@ -998,7 +998,7 @@ configurable_context_window = []
 handoff_cloud_cloud = ["cloud_mode_setup_v2"]
 git_credential_refresh = []
 
-[package.metadata.bundle.bin.warp-oss]
+[package.metadata.bundle.bin.foundry-oss]
 category = "public.app-category.developer-tools"
 copyright = "© 2026, Nebutra contributors. Portions © 2025, Denver Technologies, Inc"
 identifier = "com.nebutra.FoundryOss"

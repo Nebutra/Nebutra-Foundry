@@ -41,7 +41,7 @@ embed_plist::embed_info_plist_bytes!(r#"
     <key>CFBundleDisplayName</key>
     <string>NebutraFoundryOss</string>
     <key>CFBundleExecutable</key>
-    <string>warp-oss</string>
+    <string>foundry-oss</string>
     <key>CFBundleIdentifier</key>
     <string>com.nebutra.FoundryOss</string>
     <key>CFBundleInfoDictionaryVersion</key>
