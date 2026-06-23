@@ -170,8 +170,14 @@ fn match_data_countable_zero_is_not_truthy() {
 // ── Display / FromStr round-trip ────────────────────────────────────────────
 
 #[test]
+fn top_level_foundry_display_names_are_correct() {
+    assert_eq!(SettingsSection::Warpify.to_string(), "Session enhancement");
+    assert_eq!(SettingsSection::WarpDrive.to_string(), "Foundry Drive");
+}
+
+#[test]
 fn subpage_display_names_are_correct() {
-    assert_eq!(SettingsSection::WarpAgent.to_string(), "Warp Agent");
+    assert_eq!(SettingsSection::WarpAgent.to_string(), "Foundry Agent");
     assert_eq!(SettingsSection::AgentProfiles.to_string(), "Profiles");
     assert_eq!(SettingsSection::AgentMCPServers.to_string(), "MCP servers");
     assert_eq!(SettingsSection::Knowledge.to_string(), "Knowledge");
@@ -195,6 +201,13 @@ fn subpage_display_names_are_correct() {
         SettingsSection::OzCloudAPIKeys.to_string(),
         "Oz Cloud API Keys"
     );
+}
+
+#[test]
+fn product_facing_settings_copy_uses_foundry_branding() {
+    assert!(include_str!("ai_page.rs").contains("\"Foundry Agent\""));
+    assert!(include_str!("warpify_page.rs").contains("Session enhancement"));
+    assert!(include_str!("warp_drive_page.rs").contains("Foundry Drive"));
 }
 
 #[test]
