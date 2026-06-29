@@ -9,6 +9,7 @@ use super::arguments::ArgumentsState;
 use super::modal::{AiAssistState, WorkflowModal, WorkflowModalEvent};
 use crate::ai::AIRequestUsageModel;
 use crate::auth::AuthStateProvider;
+use crate::foundry_branding;
 use crate::send_telemetry_from_ctx;
 use crate::server::telemetry::TelemetryEvent;
 use crate::workflows::workflow::{Argument, Workflow};
@@ -68,7 +69,9 @@ impl GeneratedCommandMetadataError {
                 "Failed to generate metadata. Please try again with a different command."
             }
             Self::AiProviderError => "Something went wrong. Please try again.",
-            Self::RateLimited => "Looks like you're out of AI credits. Please try again later.",
+            Self::RateLimited => {
+                return foundry_branding::ai_request_out_of_credits_plain("later");
+            }
             Self::Other => "Something went wrong. Please try again.",
         }
         .to_string()
@@ -146,7 +149,9 @@ impl WorkflowModal {
                                     if has_admin_permissions {
                                         ctx.emit(WorkflowModalEvent::AiAssistUpgradeError(Some(team.uid), current_user_id));
                                     } else {
-                                        ctx.emit(WorkflowModalEvent::AiAssistError("Looks like you're out of AI credits. Contact a team admin to upgrade for more credits.".to_string()));
+                                        ctx.emit(WorkflowModalEvent::AiAssistError(
+                                            foundry_branding::ai_request_out_of_credits_contact_admin("later"),
+                                        ));
                                     }
                                 } else {
                                     ctx.emit(WorkflowModalEvent::AiAssistError(message.clone()));

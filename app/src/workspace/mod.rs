@@ -748,7 +748,7 @@ pub fn init(app: &mut AppContext) {
         .with_custom_action(CustomAction::ToggleGlobalSearch),
         EditableBinding::new(
             LEFT_PANEL_WARP_DRIVE_BINDING_NAME,
-            BindingDescription::new("Left Panel: Foundry Drive"),
+            BindingDescription::new(format!("Left Panel: {}", foundry_branding::DRIVE_NAME)),
             WorkspaceAction::ToggleWarpDrive,
         )
         .with_group(bindings::BindingGroup::Navigation.as_str())
@@ -774,8 +774,8 @@ pub fn init(app: &mut AppContext) {
         .with_linux_or_windows_key_binding("alt-shift-F"),
         EditableBinding::new(
             TOGGLE_WARP_DRIVE_BINDING_NAME,
-            BindingDescription::new("Toggle Foundry Drive")
-                .with_custom_description(bindings::MAC_MENUS_CONTEXT, "Foundry Drive"),
+            BindingDescription::new(format!("Toggle {}", foundry_branding::DRIVE_NAME))
+                .with_custom_description(bindings::MAC_MENUS_CONTEXT, foundry_branding::DRIVE_NAME),
             WorkspaceAction::ToggleWarpDrive,
         )
         .with_context_predicate(id!("Workspace") & id!(flags::ENABLE_WARP_DRIVE)),

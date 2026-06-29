@@ -65,6 +65,7 @@ use crate::editor::{
     PlainTextEditorViewAction as EditorAction, PropagateAndNoOpNavigationKeys,
     SingleLineEditorOptions, TextOptions, TextStyleOperation,
 };
+use crate::foundry_branding;
 use crate::menu::{MenuItem, MenuItemFields};
 use crate::network::NetworkStatus;
 use crate::pane_group::focus_state::PaneFocusHandle;
@@ -2654,7 +2655,7 @@ impl WorkflowView {
                                         pane.display_upgrade_error(Some(team.uid), current_user_id, ctx);
                                     } else {
                                         pane.display_error_toast(
-                                            "Looks like you're out of AI credits. Contact a team admin to upgrade for more credits.".to_string(),
+                                            foundry_branding::ai_request_out_of_credits_contact_admin("later"),
                                             ctx,
                                         );
                                     }
@@ -2709,15 +2710,16 @@ impl WorkflowView {
 
         let window_id = ctx.window_id();
         let toast_link = if self.auth_state.is_anonymous_or_logged_out() {
-            ToastLink::new("Upgrade for more credits.".into())
+            ToastLink::new(foundry_branding::AI_CREDITS_UPGRADE_TOAST_LINK.into())
                 .with_onclick_action(WorkspaceAction::AttemptLoginGatedAIUpgrade)
         } else {
-            ToastLink::new("Upgrade for more credits.".into()).with_href(upgrade_link)
+            ToastLink::new(foundry_branding::AI_CREDITS_UPGRADE_TOAST_LINK.into())
+                .with_href(upgrade_link)
         };
 
         crate::workspace::ToastStack::handle(ctx).update(ctx, |stack, ctx| {
             stack.add_ephemeral_toast(
-                DismissibleToast::error("Looks like you're out of AI credits.".into())
+                DismissibleToast::error(foundry_branding::AI_CREDITS_EXHAUSTED_TOAST.into())
                     .with_link(toast_link),
                 window_id,
                 ctx,

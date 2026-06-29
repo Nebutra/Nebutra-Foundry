@@ -236,6 +236,16 @@ fn foundry_branding_compatibility_layer_is_catalog_backed() {
     assert!(source.contains("foundry_i18n::en_us::SETTINGS_ABOUT_PRODUCT_NAME"));
     assert!(source.contains("foundry_i18n::en_us::SETTINGS_AGENT_TITLE"));
     assert!(source.contains("foundry_i18n::en_us::FOUNDRY_DRIVE_TITLE"));
+    assert!(source.contains("foundry_i18n::en_us::ASK_AI_ASSISTANT_TEXT"));
+    assert!(source.contains("foundry_i18n::en_us::DRIVE_SYNCING_TEXT"));
+    assert!(source.contains("foundry_i18n::en_us::CLOUD_HANDOFF_OPEN_FAILED_TEXT"));
+    assert!(source.contains("foundry_i18n::en_us::INSTALL_PLUGIN_TOOLTIP_TEXT"));
+    assert!(source.contains("foundry_i18n::en_us::PLUGIN_UPDATE_SUCCESS_TEXT"));
+    assert!(source.contains("foundry_i18n::en_us::PAYWALL_OUT_OF_CREDITS_TITLE"));
+    assert!(source.contains("foundry_i18n::en_us::USER_MENU_BILLING_AND_USAGE"));
+    assert!(!source.contains("pub(crate) const ASK_AI_ASSISTANT_TEXT: &str = \""));
+    assert!(!source.contains("pub(crate) const DRIVE_SYNCING_TEXT: &str = \""));
+    assert!(!source.contains("pub(crate) const INSTALL_PLUGIN_TOOLTIP_TEXT: &str = \""));
 }
 
 #[test]

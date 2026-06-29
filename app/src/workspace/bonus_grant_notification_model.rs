@@ -7,6 +7,7 @@ use warpui::{Entity, ModelContext, SingletonEntity};
 use crate::ai::request_usage_model::{
     AIRequestUsageModel, AIRequestUsageModelEvent, BonusGrant, BonusGrantScope,
 };
+use crate::foundry_branding;
 use crate::terminal::general_settings::GeneralSettings;
 
 pub struct BonusGrantNotificationModel {
@@ -105,14 +106,11 @@ impl BonusGrantNotificationModel {
     }
 
     fn format_generic_grant_message(grant: &BonusGrant) -> String {
-        let scope_text = match grant.scope {
-            BonusGrantScope::User => "account",
-            BonusGrantScope::Workspace(_) => "team",
-        };
-        format!(
-            "{} Reload Credits have been added to your {}.",
-            grant.request_credits_granted, scope_text
-        )
+        let credits = grant.request_credits_granted.to_string();
+        match grant.scope {
+            BonusGrantScope::User => foundry_branding::bonus_grant_account_message(&credits),
+            BonusGrantScope::Workspace(_) => foundry_branding::bonus_grant_team_message(&credits),
+        }
     }
 
     fn create_grant_key(grant: &BonusGrant) -> String {

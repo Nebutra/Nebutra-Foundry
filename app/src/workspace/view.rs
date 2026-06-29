@@ -644,8 +644,7 @@ const MAX_FORK_TOAST_TITLE_LENGTH: usize = 100;
 const MAX_WINDOW_TITLE_LENGTH: usize = 80;
 
 #[cfg(all(feature = "local_fs", not(target_family = "wasm")))]
-const AUTO_CLOUD_HANDOFF_PROMPT: &str =
-    "Continue this local Foundry Agent task in the cloud from the current conversation state.";
+const AUTO_CLOUD_HANDOFF_PROMPT: &str = foundry_branding::AUTO_CLOUD_HANDOFF_PROMPT_TEXT;
 
 /// The default display name used for the user if they have no associated display name.
 pub const DEFAULT_USER_DISPLAY_NAME: &str = "User";
@@ -9163,7 +9162,7 @@ impl Workspace {
 
         if is_on_paid_plan {
             items.push(
-                MenuItemFields::new("Billing and usage")
+                MenuItemFields::new(foundry_branding::USER_MENU_BILLING_AND_USAGE)
                     .with_on_select_action(WorkspaceAction::ShowSettingsPage(
                         SettingsSection::BillingAndUsage,
                     ))
@@ -9171,7 +9170,7 @@ impl Workspace {
             );
         } else {
             items.push(
-                MenuItemFields::new("Upgrade")
+                MenuItemFields::new(foundry_branding::USER_MENU_UPGRADE)
                     .with_on_select_action(WorkspaceAction::ShowUpgrade)
                     .into_item(),
             );
@@ -10482,12 +10481,13 @@ impl Workspace {
                     .unwrap_or_else(|| UserWorkspaces::upgrade_link(*user_id));
 
                 self.toast_stack.update(ctx, |view, ctx| {
-                    let new_toast =
-                        DismissibleToast::error("Looks like you're out of AI credits.".into())
-                            .with_link(
-                                ToastLink::new("Upgrade for more credits.".into())
-                                    .with_href(upgrade_link),
-                            );
+                    let new_toast = DismissibleToast::error(
+                        foundry_branding::AI_CREDITS_EXHAUSTED_TOAST.into(),
+                    )
+                    .with_link(
+                        ToastLink::new(foundry_branding::AI_CREDITS_UPGRADE_TOAST_LINK.into())
+                            .with_href(upgrade_link),
+                    );
                     view.add_ephemeral_toast(new_toast, ctx);
                 });
             }
@@ -18821,7 +18821,7 @@ impl Workspace {
                     {
                         ToolPanelView::ProjectExplorer => "Project explorer",
                         ToolPanelView::GlobalSearch { .. } => "Global search",
-                        ToolPanelView::WarpDrive => "Foundry Drive",
+                        ToolPanelView::WarpDrive => foundry_branding::DRIVE_NAME,
                         ToolPanelView::ConversationListView => "Agent conversations",
                     }
                 } else {
@@ -18875,7 +18875,7 @@ impl Workspace {
             {
                 ToolPanelView::ProjectExplorer => "Project explorer",
                 ToolPanelView::GlobalSearch { .. } => "Global search",
-                ToolPanelView::WarpDrive => "Foundry Drive",
+                ToolPanelView::WarpDrive => foundry_branding::DRIVE_NAME,
                 ToolPanelView::ConversationListView => "Agent conversations",
             }
         } else {
@@ -23432,7 +23432,7 @@ impl TypedActionView for Workspace {
             AttemptLoginGatedAIUpgrade => {
                 AuthManager::handle(ctx).update(ctx, |auth_manager, ctx| {
                     auth_manager.attempt_login_gated_feature(
-                        "Upgrade AI Usage",
+                        foundry_branding::UPGRADE_AI_USAGE_AUTH_TITLE,
                         AuthViewVariant::RequireLoginCloseable,
                         ctx,
                     )

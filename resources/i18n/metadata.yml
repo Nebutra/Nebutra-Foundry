@@ -5,26 +5,140 @@ defaults:
   experiment_safe: true
   screenshot_required: false
 messages:
+  agent-tip-command-palette-description:
+    surface: agent_flow
+    screenshot_required: true
+  agent-tip-context-description:
+    surface: agent_flow
+  agent-tip-drive-action-text:
+    surface: agent_flow
+  agent-tip-remote-session-description:
+    surface: agent_flow
   agent-flow-result-ready:
     surface: agent_flow
   agent-flow-start-button:
     surface: agent_flow
   agent-run-count:
     surface: agent_flow
+  ai-assistant-help-text:
+    surface: agent_flow
+  ai-assistant-zero-state-help-text:
+    surface: agent_flow
+    screenshot_required: true
+  ai-credits-exhausted-toast:
+    surface: billing
+    screenshot_required: true
+  ai-credits-upgrade-toast-link:
+    surface: billing
+  ai-request-out-of-credits-contact-admin:
+    surface: billing
+  ai-request-out-of-credits-plain:
+    surface: billing
+  ai-request-out-of-credits-with-upgrade:
+    surface: billing
+  ai-request-technical-difficulties:
+    surface: agent_flow
+  ambient-agent-fork-to-product-text:
+    surface: agent_flow
+  ambient-agent-run-without-terminal-text:
+    surface: agent_flow
+  ask-agent-assist-tooltip:
+    surface: agent_flow
+  ask-agent-resume-tooltip:
+    surface: agent_flow
+  ask-ai-assistant-text:
+    surface: agent_flow
+    screenshot_required: true
+  auto-cloud-handoff-prompt-text:
+    surface: agent_flow
+  bonus-grant-account-message:
+    surface: billing
+  bonus-grant-team-message:
+    surface: billing
   brand-ai-assistant-name:
     surface: brand
   brand-drive-name:
     surface: brand
   brand-product-short-name:
     surface: brand
+  close-ai-assistant-text:
+    surface: agent_flow
+  cloud-handoff-open-failed-text:
+    surface: oauth
+    screenshot_required: true
+  cloud-overloaded-error-text:
+    surface: agent_flow
+  cloud-setup-environment-description-text:
+    surface: agent_flow
+  cloud-setup-integration-description-text:
+    surface: agent_flow
+  cloud-setup-subtitle-text:
+    surface: agent_flow
+    screenshot_required: true
+  command-from-ai-text:
+    surface: agent_flow
+  drive-syncing-text:
+    surface: drive
+  focus-terminal-from-ai-text:
+    surface: agent_flow
   foundry-drive-title:
     surface: drive
     screenshot_required: true
+  install-plugin-instructions-tooltip-text:
+    surface: plugin
+  install-plugin-tooltip-text:
+    surface: plugin
+    screenshot_required: true
+  locked-to-foundry-agent-tooltip:
+    surface: agent_flow
+  model-autoswitch-notice-text:
+    surface: agent_flow
   oauth-open-failed:
     surface: oauth
     screenshot_required: true
+  open-in-product-text:
+    surface: drive
+  paywall-access-to-prefix:
+    surface: billing
+  paywall-build-plan-includes-text:
+    surface: billing
+  paywall-build-plan-price-text:
+    surface: billing
+  paywall-credits-per-month:
+    surface: billing
+  paywall-extended-cloud-agents-access:
+    surface: billing
+  paywall-extended-credits-per-month:
+    surface: billing
+  paywall-frontier-models-access:
+    surface: billing
+  paywall-out-of-credits-description:
+    surface: billing
+    screenshot_required: true
+  paywall-out-of-credits-title:
+    surface: billing
+    screenshot_required: true
+  paywall-reload-credits-link:
+    surface: billing
+  paywall-upgrade-plan-button:
+    surface: billing
+    screenshot_required: true
+  plan-sync-to-drive-text:
+    surface: drive
   plugin-install-success:
     surface: plugin
+  plugin-install-failed-text:
+    surface: plugin
+  plugin-installing-text:
+    surface: plugin
+  plugin-update-failed-text:
+    surface: plugin
+  plugin-update-success-text:
+    surface: plugin
+  plugin-updating-text:
+    surface: plugin
+  restart-ai-assistant-text:
+    surface: agent_flow
   settings-about-copyright:
     surface: settings_about
     legal_locked: true
@@ -48,9 +162,25 @@ messages:
     surface: settings_locale
   settings-locale-system-default:
     surface: settings_locale
+  team-out-of-credits-error-text:
+    surface: billing
+  update-plugin-available-tooltip-text:
+    surface: plugin
+  update-plugin-button-text:
+    surface: plugin
+  update-plugin-instructions-tooltip-text:
+    surface: plugin
+  upgrade-ai-usage-auth-title:
+    surface: billing
   upgrade-title:
     surface: billing
     screenshot_required: true
+  user-menu-billing-and-usage:
+    surface: billing
+  user-menu-upgrade:
+    surface: billing
   welcome-signup-title:
     surface: onboarding
     screenshot_required: true
+  workflow-metadata-ai-text:
+    surface: agent_flow

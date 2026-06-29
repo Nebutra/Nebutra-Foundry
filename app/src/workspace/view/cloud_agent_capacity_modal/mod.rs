@@ -20,6 +20,7 @@ use warpui::ui_components::components::{UiComponent, UiComponentStyles};
 use warpui::{AppContext, Element, Entity, SingletonEntity, TypedActionView, View, ViewContext};
 
 use crate::auth::AuthStateProvider;
+use crate::foundry_branding;
 use crate::pricing::PricingInfoModel;
 use crate::ui_components::blended_colors;
 use crate::ui_components::icons::Icon;
@@ -276,9 +277,9 @@ impl CloudAgentCapacityModal {
         let content = content.finish();
         let cta_button = if show_cta {
             let cta_button_label = if can_upgrade {
-                "Upgrade plan"
+                foundry_branding::PAYWALL_UPGRADE_PLAN_BUTTON
             } else {
-                "Open billing"
+                foundry_branding::USER_MENU_BILLING_AND_USAGE
             };
             Some(
                 appearance

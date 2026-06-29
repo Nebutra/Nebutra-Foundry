@@ -8,6 +8,7 @@ use crate::ai::agent::conversation::{AIConversation, ConversationStatus};
 use crate::ai::agent::{
     AIAgentOutputStatus, CancellationReason, FinishedAIAgentOutput, RenderableAIError,
 };
+use crate::foundry_branding;
 
 pub mod github_auth_notifier;
 pub mod github_auth_url;
@@ -21,9 +22,9 @@ pub use task::{
     AmbientAgentLiveSessionState, AmbientAgentTask, AmbientAgentTaskState, TaskStatusMessage,
 };
 pub const OUT_OF_CREDITS_TASK_FAILURE_MESSAGE: &str =
-    "Out of credits. Upgrade your Warp plan to continue running cloud agents.";
+    foundry_branding::TEAM_OUT_OF_CREDITS_ERROR_TEXT;
 pub const SERVER_OVERLOADED_TASK_FAILURE_MESSAGE: &str =
-    "Warp is temporarily overloaded. Please try again shortly.";
+    foundry_branding::CLOUD_OVERLOADED_ERROR_TEXT;
 
 #[derive(Debug, thiserror::Error)]
 #[error("Invalid task ID: {0}")]

@@ -9,6 +9,10 @@ fn resolves_en_us_catalog_messages() {
         l10n.t(MessageKey::SettingsAboutTitle),
         "About Nebutra Foundry"
     );
+    assert_eq!(
+        l10n.t(MessageKey::CloudHandoffOpenFailedText),
+        "Couldn't open a cloud pane for handoff. Try again, or restart Foundry if this keeps happening."
+    );
 }
 
 #[test]
@@ -20,6 +24,11 @@ fn applies_selected_locale_then_en_us_fallback() {
     assert_eq!(
         l10n.t(MessageKey::SettingsLocaleSystemDefault),
         "Use system language"
+    );
+    assert_eq!(l10n.t(MessageKey::PaywallOutOfCreditsTitle), "额度已用完");
+    assert_eq!(
+        l10n.t(MessageKey::PluginUpdateSuccessText),
+        "Foundry 插件已更新。请重启会话以启用。"
     );
 }
 

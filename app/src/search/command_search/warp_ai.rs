@@ -17,6 +17,7 @@ use crate::ai_assistant::{
 };
 use crate::appearance::Appearance;
 use crate::features::FeatureFlag;
+use crate::foundry_branding;
 use crate::search::command_search::searcher::CommandSearchItemAction;
 use crate::search::data_source::{Query, QueryResult};
 use crate::search::item::SearchItem;
@@ -239,7 +240,9 @@ impl DataSourceRunError for GenerateCommandsFromNaturalLanguageError {
         match self {
             Self::BadPrompt => "No results found. Please try again with a more specific query.",
             Self::AiProviderError => "Something went wrong. Please try again.",
-            Self::RateLimited => "Looks like you're out of AI credits. Please try again later.",
+            Self::RateLimited => {
+                return foundry_branding::ai_request_out_of_credits_plain("later");
+            }
             Self::Other => "Something went wrong. Please try again.",
         }
         .to_string()
