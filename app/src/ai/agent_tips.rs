@@ -3,13 +3,14 @@ use std::sync::LazyLock;
 use std::time::Duration;
 
 use ai::index::full_source_code_embedding::manager::CodebaseIndexManager;
+use foundry_i18n::MessageKey;
 use markdown_parser::FormattedTextFragment;
 use warpui::keymap::Keystroke;
 use warpui::r#async::{SpawnedFutureHandle, Timer};
 use warpui::{AppContext, Entity, ModelContext, SingletonEntity};
 
 use crate::ai::persisted_workspace::PersistedWorkspace;
-use crate::foundry_branding;
+use crate::localization;
 use crate::palette::PaletteMode;
 use crate::server::telemetry::PaletteSource;
 use crate::settings::AISettings;
@@ -109,7 +110,9 @@ static DEFAULT_TIPS: LazyLock<Vec<AgentTip>> = LazyLock::new(|| {
             kind: AgentTipKind::SlashCommands,
         },
         AgentTip {
-            description: foundry_branding::AGENT_TIP_COMMAND_PALETTE_DESCRIPTION.to_string(),
+            description: MessageKey::AgentTipCommandPaletteDescription
+                .as_str()
+                .to_string(),
             link: Some("https://docs.warp.dev/terminal/command-palette".to_string()),
             binding_name: Some(TOGGLE_COMMAND_PALETTE_KEYBINDING_NAME),
             action: Some(WorkspaceAction::OpenPalette {
@@ -134,7 +137,9 @@ static DEFAULT_TIPS: LazyLock<Vec<AgentTip>> = LazyLock::new(|| {
             kind: AgentTipKind::General,
         },
         AgentTip {
-            description: foundry_branding::AGENT_TIP_CONTEXT_DESCRIPTION.to_string(),
+            description: MessageKey::AgentTipContextDescription
+                .as_str()
+                .to_string(),
             link: Some("https://docs.warp.dev/agent-platform/local-agents/agent-context/using-to-add-context".to_string()),
             binding_name: None,
             action: None,
@@ -295,7 +300,9 @@ static DEFAULT_TIPS: LazyLock<Vec<AgentTip>> = LazyLock::new(|| {
             kind: AgentTipKind::Context,
         },
         AgentTip {
-            description: foundry_branding::AGENT_TIP_REMOTE_SESSION_DESCRIPTION.to_string(),
+            description: MessageKey::AgentTipRemoteSessionDescription
+                .as_str()
+                .to_string(),
             link: Some("https://docs.warp.dev/terminal/warpify".to_string()),
             binding_name: None,
             action: None,
@@ -437,11 +444,11 @@ impl AITip for AgentTip {
 }
 
 impl WorkspaceAction {
-    pub fn display_text(&self) -> Option<String> {
+    pub fn display_text(&self, app: &AppContext) -> Option<String> {
         match self {
             WorkspaceAction::OpenPalette { .. } => Some("Open palette".to_string()),
             WorkspaceAction::OpenWarpDrive => {
-                Some(foundry_branding::AGENT_TIP_DRIVE_ACTION_TEXT.to_string())
+                Some(localization::t(app, MessageKey::AgentTipDriveActionText))
             }
             WorkspaceAction::ToggleRightPanel => Some("Show diff view".to_string()),
             _ => None,
@@ -452,6 +459,15 @@ impl WorkspaceAction {
 /// Helper function to build the list of agent tips, including the voice tip if enabled.
 pub fn get_agent_tips(ctx: &AppContext) -> Vec<AgentTip> {
     let mut tips = DEFAULT_TIPS.clone();
+    for tip in &mut tips {
+        if tip.binding_name == Some(TOGGLE_COMMAND_PALETTE_KEYBINDING_NAME) {
+            tip.description = localization::t(ctx, MessageKey::AgentTipCommandPaletteDescription);
+        } else if tip.description == MessageKey::AgentTipContextDescription.as_str() {
+            tip.description = localization::t(ctx, MessageKey::AgentTipContextDescription);
+        } else if tip.description == MessageKey::AgentTipRemoteSessionDescription.as_str() {
+            tip.description = localization::t(ctx, MessageKey::AgentTipRemoteSessionDescription);
+        }
+    }
 
     if cfg!(feature = "voice_input")
         && UserWorkspaces::as_ref(ctx).is_voice_enabled()

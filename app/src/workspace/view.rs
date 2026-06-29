@@ -42,6 +42,7 @@ use ai::index::full_source_code_embedding::manager::CodebaseIndexManager;
 use autoupdate::AutoupdateStage;
 #[cfg(target_os = "macos")]
 use command::blocking::Command;
+use foundry_i18n::MessageKey;
 use futures::Future;
 use itertools::Itertools;
 use lazy_static::lazy_static;
@@ -262,6 +263,7 @@ use crate::experiments::{BlockOnboarding, Experiment};
 use crate::foundry_branding;
 use crate::launch_configs::launch_config::WindowTemplate;
 use crate::launch_configs::save_modal::{LaunchConfigModalEvent, LaunchConfigSaveModal};
+use crate::localization;
 use crate::menu::{Event as MenuEvent, Menu, MenuItem, MenuItemFields, MenuSelectionSource};
 use crate::modal::{Modal, ModalEvent, ModalViewState};
 use crate::network::{NetworkStatus, NetworkStatusEvent};
@@ -9162,7 +9164,7 @@ impl Workspace {
 
         if is_on_paid_plan {
             items.push(
-                MenuItemFields::new(foundry_branding::USER_MENU_BILLING_AND_USAGE)
+                MenuItemFields::new(localization::t(app, MessageKey::UserMenuBillingAndUsage))
                     .with_on_select_action(WorkspaceAction::ShowSettingsPage(
                         SettingsSection::BillingAndUsage,
                     ))
@@ -9170,7 +9172,7 @@ impl Workspace {
             );
         } else {
             items.push(
-                MenuItemFields::new(foundry_branding::USER_MENU_UPGRADE)
+                MenuItemFields::new(localization::t(app, MessageKey::UserMenuUpgrade))
                     .with_on_select_action(WorkspaceAction::ShowUpgrade)
                     .into_item(),
             );
@@ -10481,11 +10483,12 @@ impl Workspace {
                     .unwrap_or_else(|| UserWorkspaces::upgrade_link(*user_id));
 
                 self.toast_stack.update(ctx, |view, ctx| {
-                    let new_toast = DismissibleToast::error(
-                        foundry_branding::AI_CREDITS_EXHAUSTED_TOAST.into(),
-                    )
+                    let new_toast = DismissibleToast::error(localization::t(
+                        ctx,
+                        MessageKey::AiCreditsExhaustedToast,
+                    ))
                     .with_link(
-                        ToastLink::new(foundry_branding::AI_CREDITS_UPGRADE_TOAST_LINK.into())
+                        ToastLink::new(localization::t(ctx, MessageKey::AiCreditsUpgradeToastLink))
                             .with_href(upgrade_link),
                     );
                     view.add_ephemeral_toast(new_toast, ctx);

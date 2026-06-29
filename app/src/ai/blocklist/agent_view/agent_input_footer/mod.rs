@@ -12,6 +12,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use ai::document::{AIDocumentId, AIDocumentVersion};
+use foundry_i18n::MessageKey;
 use parking_lot::FairMutex;
 use pathfinder_color::ColorU;
 use pathfinder_geometry::vector::{vec2f, Vector2F};
@@ -65,7 +66,7 @@ use crate::context_chips::display_chip::{DisplayChip, DisplayChipConfig};
 use crate::context_chips::prompt_type::PromptType;
 use crate::context_chips::{self, ContextChipKind};
 use crate::features::FeatureFlag;
-use crate::foundry_branding;
+use crate::localization;
 use crate::network::NetworkStatus;
 use crate::send_telemetry_from_ctx;
 #[cfg(feature = "voice_input")]
@@ -425,10 +426,10 @@ impl AgentInputFooter {
                 })
         });
 
-        let install_plugin_button = ctx.add_typed_action_view(|_ctx| {
+        let install_plugin_button = ctx.add_typed_action_view(|ctx| {
             ActionButton::new("Enable notifications", InstallPluginButtonTheme)
                 .with_icon(Icon::Download)
-                .with_tooltip(foundry_branding::INSTALL_PLUGIN_TOOLTIP_TEXT)
+                .with_tooltip(localization::t(ctx, MessageKey::InstallPluginTooltipText))
                 .with_size(cli_button_size)
                 .with_tooltip_alignment(TooltipAlignment::Left)
                 .with_adjoined_side(AdjoinedSide::Right)
@@ -437,10 +438,13 @@ impl AgentInputFooter {
                 })
         });
 
-        let plugin_instructions_button = ctx.add_typed_action_view(|_ctx| {
+        let plugin_instructions_button = ctx.add_typed_action_view(|ctx| {
             ActionButton::new("Notifications setup instructions", InstallPluginButtonTheme)
                 .with_icon(Icon::Info)
-                .with_tooltip(foundry_branding::INSTALL_PLUGIN_INSTRUCTIONS_TOOLTIP_TEXT)
+                .with_tooltip(localization::t(
+                    ctx,
+                    MessageKey::InstallPluginInstructionsTooltipText,
+                ))
                 .with_size(cli_button_size)
                 .with_tooltip_alignment(TooltipAlignment::Left)
                 .with_adjoined_side(AdjoinedSide::Right)
@@ -451,13 +455,16 @@ impl AgentInputFooter {
                 })
         });
 
-        let update_plugin_button = ctx.add_typed_action_view(|_ctx| {
+        let update_plugin_button = ctx.add_typed_action_view(|ctx| {
             ActionButton::new(
-                foundry_branding::UPDATE_PLUGIN_BUTTON_TEXT,
+                localization::t(ctx, MessageKey::UpdatePluginButtonText),
                 InstallPluginButtonTheme,
             )
             .with_icon(Icon::Download)
-            .with_tooltip(foundry_branding::UPDATE_PLUGIN_AVAILABLE_TOOLTIP_TEXT)
+            .with_tooltip(localization::t(
+                ctx,
+                MessageKey::UpdatePluginAvailableTooltipText,
+            ))
             .with_size(cli_button_size)
             .with_tooltip_alignment(TooltipAlignment::Left)
             .with_adjoined_side(AdjoinedSide::Right)
@@ -466,10 +473,13 @@ impl AgentInputFooter {
             })
         });
 
-        let update_instructions_button = ctx.add_typed_action_view(|_ctx| {
+        let update_instructions_button = ctx.add_typed_action_view(|ctx| {
             ActionButton::new("Plugin update instructions", InstallPluginButtonTheme)
                 .with_icon(Icon::Info)
-                .with_tooltip(foundry_branding::UPDATE_PLUGIN_INSTRUCTIONS_TOOLTIP_TEXT)
+                .with_tooltip(localization::t(
+                    ctx,
+                    MessageKey::UpdatePluginInstructionsTooltipText,
+                ))
                 .with_size(cli_button_size)
                 .with_tooltip_alignment(TooltipAlignment::Left)
                 .with_adjoined_side(AdjoinedSide::Right)
@@ -1379,12 +1389,14 @@ impl AgentInputFooter {
         let success_msg = self
             .cli_agent(ctx)
             .and_then(plugin_manager_for)
-            .map(|m| m.install_success_message())
-            .unwrap_or(foundry_branding::PLUGIN_INSTALL_SUCCESS_TEXT);
+            .map(|m| m.install_success_message().to_owned())
+            .unwrap_or_else(|| localization::t(ctx, MessageKey::PluginInstallSuccess));
+        let installing_text = localization::t(ctx, MessageKey::PluginInstallingText);
+        let failed_text = localization::t(ctx, MessageKey::PluginInstallFailedText);
         self.handle_plugin_operation(
-            foundry_branding::PLUGIN_INSTALLING_TEXT,
-            foundry_branding::PLUGIN_INSTALL_FAILED_TEXT,
-            success_msg,
+            &installing_text,
+            &failed_text,
+            &success_msg,
             PluginChipTelemetryKind::Install,
             |manager| async move { manager.install().await },
             ctx,
@@ -1396,12 +1408,14 @@ impl AgentInputFooter {
         let success_msg = self
             .cli_agent(ctx)
             .and_then(plugin_manager_for)
-            .map(|m| m.update_success_message())
-            .unwrap_or(foundry_branding::PLUGIN_UPDATE_SUCCESS_TEXT);
+            .map(|m| m.update_success_message().to_owned())
+            .unwrap_or_else(|| localization::t(ctx, MessageKey::PluginUpdateSuccessText));
+        let updating_text = localization::t(ctx, MessageKey::PluginUpdatingText);
+        let failed_text = localization::t(ctx, MessageKey::PluginUpdateFailedText);
         self.handle_plugin_operation(
-            foundry_branding::PLUGIN_UPDATING_TEXT,
-            foundry_branding::PLUGIN_UPDATE_FAILED_TEXT,
-            success_msg,
+            &updating_text,
+            &failed_text,
+            &success_msg,
             PluginChipTelemetryKind::Update,
             |manager| async move { manager.update().await },
             ctx,

@@ -1,4 +1,5 @@
 use asset_macro::bundled_or_fetched_asset;
+use foundry_i18n::{MessageArgs, MessageKey};
 use markdown_parser::{FormattedText, FormattedTextFragment, FormattedTextLine};
 use pathfinder_color::ColorU;
 use pathfinder_geometry::vector::vec2f;
@@ -22,7 +23,7 @@ use warpui::{AppContext, Element, Entity, SingletonEntity, TypedActionView, View
 
 use crate::ai::{AIRequestUsageModel, AIRequestUsageModelEvent};
 use crate::auth::AuthStateProvider;
-use crate::foundry_branding;
+use crate::localization;
 use crate::pricing::{PricingInfoModel, PricingInfoModelEvent};
 use crate::ui_components::blended_colors;
 use crate::ui_components::icons::Icon;
@@ -149,7 +150,7 @@ impl FreeTierLimitHitModal {
                         .with_child(
                             Container::new(
                                 FormattedTextElement::from_str(
-                                    foundry_branding::PAYWALL_OUT_OF_CREDITS_TITLE,
+                                    localization::t(app, MessageKey::PaywallOutOfCreditsTitle),
                                     appearance.ui_font_family(),
                                     24.,
                                 )
@@ -166,7 +167,10 @@ impl FreeTierLimitHitModal {
                         .with_child(
                             Container::new(
                                 FormattedTextElement::from_str(
-                                    foundry_branding::PAYWALL_OUT_OF_CREDITS_DESCRIPTION,
+                                    localization::t(
+                                        app,
+                                        MessageKey::PaywallOutOfCreditsDescription,
+                                    ),
                                     appearance.ui_font_family(),
                                     14.,
                                 )
@@ -183,9 +187,16 @@ impl FreeTierLimitHitModal {
                             Container::new({
                                 let benefits_text = if let Some(plan) = Self::get_build_plan_details(app) {
                                     let price = plan.monthly_plan_price_per_month_usd_cents / 100;
-                                    foundry_branding::paywall_build_plan_price_text(price)
+                                    localization::t_args(
+                                        app,
+                                        MessageKey::PaywallBuildPlanPriceText,
+                                        MessageArgs::new().set_number("price", price),
+                                    )
                                 } else {
-                                    foundry_branding::PAYWALL_BUILD_PLAN_INCLUDES_TEXT.to_string()
+                                    localization::t(
+                                        app,
+                                        MessageKey::PaywallBuildPlanIncludesText,
+                                    )
                                 };
                                 let formatted_text = FormattedText::new([FormattedTextLine::Line(vec![
                                     FormattedTextFragment::plain_text(benefits_text),
@@ -207,9 +218,17 @@ impl FreeTierLimitHitModal {
                             Container::new({
                                 let credits_text = if let Some(plan) = Self::get_build_plan_details(app) {
                                     let limit = plan.request_limit.unwrap_or(1500);
-                                    foundry_branding::paywall_credits_per_month(&limit.separate_with_commas())
+                                    localization::t_args(
+                                        app,
+                                        MessageKey::PaywallCreditsPerMonth,
+                                        MessageArgs::new()
+                                            .set_string("credits", limit.separate_with_commas()),
+                                    )
                                 } else {
-                                    foundry_branding::PAYWALL_EXTENDED_CREDITS_PER_MONTH.to_string()
+                                    localization::t(
+                                        app,
+                                        MessageKey::PaywallExtendedCreditsPerMonth,
+                                    )
                                 };
                                 Self::render_checklist_item_dynamic(credits_text, appearance, theme)
                             })
@@ -219,7 +238,10 @@ impl FreeTierLimitHitModal {
                         .with_child(
                             Container::new(
                                 Self::render_checklist_item_dynamic(
-                                    foundry_branding::PAYWALL_FRONTIER_MODELS_ACCESS.to_string(),
+                                    localization::t(
+                                        app,
+                                        MessageKey::PaywallFrontierModelsAccess,
+                                    ),
                                     appearance,
                                     theme,
                                 )
@@ -232,10 +254,10 @@ impl FreeTierLimitHitModal {
                                 let formatted_text = FormattedText::new([FormattedTextLine::Line(vec![
                                     FormattedTextFragment::plain_text(format!(
                                         "{} ",
-                                        foundry_branding::PAYWALL_ACCESS_TO_PREFIX
+                                        localization::t(app, MessageKey::PaywallAccessToPrefix)
                                     )),
                                     FormattedTextFragment::hyperlink(
-                                        foundry_branding::PAYWALL_RELOAD_CREDITS_LINK.to_string(),
+                                        localization::t(app, MessageKey::PaywallReloadCreditsLink),
                                         "https://docs.warp.dev/support-and-community/plans-and-billing/add-on-credits".to_string(),
                                     ),
                                 ])]);
@@ -278,7 +300,10 @@ impl FreeTierLimitHitModal {
                             Container::new({
                                 let formatted_text = FormattedText::new([FormattedTextLine::Line(vec![
                                     FormattedTextFragment::hyperlink(
-                                        foundry_branding::PAYWALL_EXTENDED_CLOUD_AGENTS_ACCESS.to_string(),
+                                        localization::t(
+                                            app,
+                                            MessageKey::PaywallExtendedCloudAgentsAccess,
+                                        ),
                                         "https://www.warp.dev/oz".to_string(),
                                     ),
                                 ])]);
@@ -333,7 +358,7 @@ impl FreeTierLimitHitModal {
                                 ..Default::default()
                             })
                             .with_centered_text_label(
-                                foundry_branding::PAYWALL_UPGRADE_PLAN_BUTTON.to_string(),
+                                localization::t(app, MessageKey::PaywallUpgradePlanButton),
                             )
                             .build()
                             .with_cursor(Cursor::PointingHand)

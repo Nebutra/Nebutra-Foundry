@@ -1,5 +1,6 @@
 use std::collections::HashMap;
 
+use foundry_i18n::MessageKey;
 use serde::Serialize;
 use string_offset::CharCounter;
 use warp_completer::signatures::CommandRegistry;
@@ -26,7 +27,7 @@ use crate::ai::blocklist::code_block::{
 };
 use crate::appearance::Appearance;
 use crate::completer::SessionAgnosticContext;
-use crate::foundry_branding;
+use crate::localization;
 use crate::send_telemetry_from_ctx;
 use crate::view_components::action_button::{ActionButton, SecondaryTheme};
 use crate::workflows::workflow::{Argument, ArgumentType, Workflow};
@@ -139,7 +140,7 @@ impl CloudSetupGuideView {
     }
 
     /// Render the main header for the setup guide.
-    fn render_header(&self, appearance: &Appearance) -> Box<dyn Element> {
+    fn render_header(&self, appearance: &Appearance, app: &AppContext) -> Box<dyn Element> {
         let theme = appearance.theme();
         let title_font_size = 24.;
         let subtitle_font_size = 16.;
@@ -157,7 +158,7 @@ impl CloudSetupGuideView {
         header_container.add_child(title);
 
         let subtitle = Text::new(
-            foundry_branding::CLOUD_SETUP_SUBTITLE_TEXT,
+            localization::t(app, MessageKey::CloudSetupSubtitleText),
             appearance.ui_font_family(),
             subtitle_font_size,
         )
@@ -294,7 +295,7 @@ impl CloudSetupGuideView {
     /// Render a description that includes a link at the end
     /// (e.g. "Use warp's environment setup command to have an agent help you through it. LINK[Visit docs]")
     fn render_description_with_link(
-        prefix: &'static str,
+        prefix: String,
         link_text: &'static str,
         link_mouse_state: MouseStateHandle,
         telemetry_url: SetupGuideDocs,
@@ -456,7 +457,7 @@ impl CloudSetupGuideView {
         .finish();
 
         let sub_description = Container::new(Self::render_description_with_link(
-            foundry_branding::CLOUD_SETUP_ENVIRONMENT_DESCRIPTION_TEXT,
+            localization::t(app, MessageKey::CloudSetupEnvironmentDescriptionText),
             "Visit docs",
             self.env_docs_link_mouse_state.clone(),
             SetupGuideDocs::Environment,
@@ -529,7 +530,7 @@ impl CloudSetupGuideView {
             .finish();
 
         let sub_description = Container::new(Self::render_description_with_link(
-            foundry_branding::CLOUD_SETUP_INTEGRATION_DESCRIPTION_TEXT,
+            localization::t(app, MessageKey::CloudSetupIntegrationDescriptionText),
             "Visit docs",
             self.integration_docs_link_mouse_state.clone(),
             SetupGuideDocs::Integration,
@@ -588,7 +589,7 @@ impl View for CloudSetupGuideView {
             .with_spacing(24.)
             .with_cross_axis_alignment(CrossAxisAlignment::Stretch);
 
-        content.add_child(self.render_header(appearance));
+        content.add_child(self.render_header(appearance, app));
         content.add_child(self.render_quick_start_banner(appearance));
         content.add_child(self.render_manual_setup_header(appearance));
         content.add_child(steps);

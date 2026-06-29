@@ -1,3 +1,4 @@
+use foundry_i18n::MessageKey;
 use pathfinder_geometry::vector::vec2f;
 use warp_core::ui::appearance::Appearance;
 use warp_core::ui::color::blend::Blend as _;
@@ -19,6 +20,7 @@ use warpui::{
 use crate::coding_entrypoints::clone_repo_view::{CloneRepoEvent, CloneRepoView};
 use crate::coding_entrypoints::create_project_view::{CreateProjectEvent, CreateProjectView};
 use crate::coding_entrypoints::project_buttons::{ProjectButtons, ProjectButtonsEvent};
+use crate::localization;
 use crate::pane_group::focus_state::PaneFocusHandle;
 use crate::pane_group::pane::view;
 use crate::pane_group::{BackingView, PaneConfiguration, PaneEvent};
@@ -230,7 +232,7 @@ impl GetStartedView {
                 .finish(),
                 appearance
                     .ui_builder()
-                    .paragraph("Welcome to Nebutra Foundry")
+                    .paragraph(localization::t(app, MessageKey::WelcomeSignupTitle))
                     .with_style(UiComponentStyles {
                         font_size: Some(20.),
                         ..Default::default()

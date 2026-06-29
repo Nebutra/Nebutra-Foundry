@@ -307,7 +307,7 @@ impl View for PasteAuthTokenModalView {
 
         if let Some(reason) = &self.last_failure_reason {
             let error_text = FormattedTextElement::new(
-                reason.to_formatted_text(),
+                reason.to_formatted_text(app),
                 14.,
                 appearance.ui_font_family(),
                 appearance.monospace_font_family(),

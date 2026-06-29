@@ -58,19 +58,10 @@ pub(crate) const PROMPT_SECTION_HEADER_TEXT: &str = "Foundry terminal prompt";
 pub(crate) const AI_ASSISTANT_MEMORY_NOTICE_TEXT: &str =
     "Foundry AI might forget earlier answers as conversations get long.";
 
-pub(crate) const DRIVE_SYNCING_TEXT: &str = foundry_i18n::en_us::DRIVE_SYNCING_TEXT;
 pub(crate) const WORKFLOW_METADATA_AI_TEXT: &str = foundry_i18n::en_us::WORKFLOW_METADATA_AI_TEXT;
 pub(crate) const OPEN_IN_PRODUCT_TEXT: &str = foundry_i18n::en_us::OPEN_IN_PRODUCT_TEXT;
 pub(crate) const ASK_AGENT_ASSIST_TOOLTIP: &str = foundry_i18n::en_us::ASK_AGENT_ASSIST_TOOLTIP;
 pub(crate) const ASK_AGENT_RESUME_TOOLTIP: &str = foundry_i18n::en_us::ASK_AGENT_RESUME_TOOLTIP;
-pub(crate) const AGENT_TIP_COMMAND_PALETTE_DESCRIPTION: &str =
-    foundry_i18n::en_us::AGENT_TIP_COMMAND_PALETTE_DESCRIPTION;
-pub(crate) const AGENT_TIP_CONTEXT_DESCRIPTION: &str =
-    foundry_i18n::en_us::AGENT_TIP_CONTEXT_DESCRIPTION;
-pub(crate) const AGENT_TIP_REMOTE_SESSION_DESCRIPTION: &str =
-    foundry_i18n::en_us::AGENT_TIP_REMOTE_SESSION_DESCRIPTION;
-pub(crate) const AGENT_TIP_DRIVE_ACTION_TEXT: &str =
-    foundry_i18n::en_us::AGENT_TIP_DRIVE_ACTION_TEXT;
 pub(crate) const TELEMETRY_BANNER_TITLE_NEW_USERS: &str = "Help improve Foundry.";
 pub(crate) const TELEMETRY_BANNER_DESCRIPTION: &str = "We may collect certain console interactions to improve Foundry's AI capabilities. You can opt out any time.";
 pub(crate) const DESKTOP_NOTIFICATION_PERMISSION_TEXT: &str =
@@ -89,47 +80,6 @@ pub(crate) const AMBIENT_AGENT_RUN_WITHOUT_TERMINAL_TEXT: &str =
     foundry_i18n::en_us::AMBIENT_AGENT_RUN_WITHOUT_TERMINAL_TEXT;
 pub(crate) const LOCKED_TO_FOUNDRY_AGENT_TOOLTIP: &str =
     foundry_i18n::en_us::LOCKED_TO_FOUNDRY_AGENT_TOOLTIP;
-pub(crate) const CLOUD_SETUP_SUBTITLE_TEXT: &str = foundry_i18n::en_us::CLOUD_SETUP_SUBTITLE_TEXT;
-pub(crate) const CLOUD_SETUP_ENVIRONMENT_DESCRIPTION_TEXT: &str =
-    foundry_i18n::en_us::CLOUD_SETUP_ENVIRONMENT_DESCRIPTION_TEXT;
-pub(crate) const CLOUD_SETUP_INTEGRATION_DESCRIPTION_TEXT: &str =
-    foundry_i18n::en_us::CLOUD_SETUP_INTEGRATION_DESCRIPTION_TEXT;
-pub(crate) const INSTALL_PLUGIN_TOOLTIP_TEXT: &str =
-    foundry_i18n::en_us::INSTALL_PLUGIN_TOOLTIP_TEXT;
-pub(crate) const INSTALL_PLUGIN_INSTRUCTIONS_TOOLTIP_TEXT: &str =
-    foundry_i18n::en_us::INSTALL_PLUGIN_INSTRUCTIONS_TOOLTIP_TEXT;
-pub(crate) const UPDATE_PLUGIN_BUTTON_TEXT: &str = foundry_i18n::en_us::UPDATE_PLUGIN_BUTTON_TEXT;
-pub(crate) const UPDATE_PLUGIN_AVAILABLE_TOOLTIP_TEXT: &str =
-    foundry_i18n::en_us::UPDATE_PLUGIN_AVAILABLE_TOOLTIP_TEXT;
-pub(crate) const UPDATE_PLUGIN_INSTRUCTIONS_TOOLTIP_TEXT: &str =
-    foundry_i18n::en_us::UPDATE_PLUGIN_INSTRUCTIONS_TOOLTIP_TEXT;
-pub(crate) const PLUGIN_INSTALL_SUCCESS_TEXT: &str = foundry_i18n::en_us::PLUGIN_INSTALL_SUCCESS;
-pub(crate) const PLUGIN_UPDATE_SUCCESS_TEXT: &str = foundry_i18n::en_us::PLUGIN_UPDATE_SUCCESS_TEXT;
-pub(crate) const PLUGIN_INSTALLING_TEXT: &str = foundry_i18n::en_us::PLUGIN_INSTALLING_TEXT;
-pub(crate) const PLUGIN_INSTALL_FAILED_TEXT: &str = foundry_i18n::en_us::PLUGIN_INSTALL_FAILED_TEXT;
-pub(crate) const PLUGIN_UPDATING_TEXT: &str = foundry_i18n::en_us::PLUGIN_UPDATING_TEXT;
-pub(crate) const PLUGIN_UPDATE_FAILED_TEXT: &str = foundry_i18n::en_us::PLUGIN_UPDATE_FAILED_TEXT;
-
-pub(crate) const PAYWALL_OUT_OF_CREDITS_TITLE: &str =
-    foundry_i18n::en_us::PAYWALL_OUT_OF_CREDITS_TITLE;
-pub(crate) const PAYWALL_OUT_OF_CREDITS_DESCRIPTION: &str =
-    foundry_i18n::en_us::PAYWALL_OUT_OF_CREDITS_DESCRIPTION;
-pub(crate) const PAYWALL_BUILD_PLAN_INCLUDES_TEXT: &str =
-    foundry_i18n::en_us::PAYWALL_BUILD_PLAN_INCLUDES_TEXT;
-pub(crate) const PAYWALL_EXTENDED_CREDITS_PER_MONTH: &str =
-    foundry_i18n::en_us::PAYWALL_EXTENDED_CREDITS_PER_MONTH;
-pub(crate) const PAYWALL_FRONTIER_MODELS_ACCESS: &str =
-    foundry_i18n::en_us::PAYWALL_FRONTIER_MODELS_ACCESS;
-pub(crate) const PAYWALL_ACCESS_TO_PREFIX: &str = foundry_i18n::en_us::PAYWALL_ACCESS_TO_PREFIX;
-pub(crate) const PAYWALL_RELOAD_CREDITS_LINK: &str =
-    foundry_i18n::en_us::PAYWALL_RELOAD_CREDITS_LINK;
-pub(crate) const PAYWALL_EXTENDED_CLOUD_AGENTS_ACCESS: &str =
-    foundry_i18n::en_us::PAYWALL_EXTENDED_CLOUD_AGENTS_ACCESS;
-pub(crate) const PAYWALL_UPGRADE_PLAN_BUTTON: &str =
-    foundry_i18n::en_us::PAYWALL_UPGRADE_PLAN_BUTTON;
-pub(crate) const USER_MENU_UPGRADE: &str = foundry_i18n::en_us::USER_MENU_UPGRADE;
-pub(crate) const USER_MENU_BILLING_AND_USAGE: &str =
-    foundry_i18n::en_us::USER_MENU_BILLING_AND_USAGE;
 pub(crate) const AI_CREDITS_EXHAUSTED_TOAST: &str = foundry_i18n::en_us::AI_CREDITS_EXHAUSTED_TOAST;
 pub(crate) const AI_CREDITS_UPGRADE_TOAST_LINK: &str =
     foundry_i18n::en_us::AI_CREDITS_UPGRADE_TOAST_LINK;
@@ -143,21 +93,6 @@ pub(crate) const CLOUD_OVERLOADED_ERROR_TEXT: &str =
     foundry_i18n::en_us::CLOUD_OVERLOADED_ERROR_TEXT;
 pub(crate) const AI_REQUEST_TECHNICAL_DIFFICULTIES: &str =
     foundry_i18n::en_us::AI_REQUEST_TECHNICAL_DIFFICULTIES;
-
-pub(crate) fn paywall_build_plan_price_text(price: impl std::fmt::Display) -> String {
-    let price = price.to_string();
-    interpolate(
-        foundry_i18n::en_us::PAYWALL_BUILD_PLAN_PRICE_TEXT,
-        &[("price", &price)],
-    )
-}
-
-pub(crate) fn paywall_credits_per_month(credits: &str) -> String {
-    interpolate(
-        foundry_i18n::en_us::PAYWALL_CREDITS_PER_MONTH,
-        &[("credits", credits)],
-    )
-}
 
 pub(crate) fn bonus_grant_account_message(credits: &str) -> String {
     interpolate(

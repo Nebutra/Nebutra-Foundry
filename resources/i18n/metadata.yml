@@ -25,6 +25,12 @@ messages:
   ai-assistant-zero-state-help-text:
     surface: agent_flow
     screenshot_required: true
+  ai-document-plan-synced-tooltip:
+    surface: drive
+  ai-document-save-plan-to-drive-tooltip:
+    surface: drive
+  ai-document-show-in-drive:
+    surface: drive
   ai-credits-exhausted-toast:
     surface: billing
     screenshot_required: true
@@ -61,6 +67,55 @@ messages:
     surface: brand
   brand-product-short-name:
     surface: brand
+  build-plan-migration-and-more:
+    surface: billing
+  build-plan-migration-annual-price:
+    surface: billing
+  build-plan-migration-auto-reload-description:
+    surface: billing
+  build-plan-migration-auto-reload-title:
+    surface: billing
+    screenshot_required: true
+  build-plan-migration-base-credits:
+    surface: billing
+  build-plan-migration-build-features-header:
+    surface: billing
+  build-plan-migration-build-intro:
+    surface: billing
+  build-plan-migration-build-pricing-header:
+    surface: billing
+  build-plan-migration-build-title:
+    surface: billing
+    screenshot_required: true
+  build-plan-migration-business-features-header:
+    surface: billing
+  build-plan-migration-business-intro:
+    surface: billing
+  build-plan-migration-business-pricing-header:
+    surface: billing
+  build-plan-migration-business-title:
+    surface: billing
+    screenshot_required: true
+  build-plan-migration-button-get-started:
+    surface: billing
+  build-plan-migration-button-saving:
+    surface: billing
+  build-plan-migration-enable-auto-reload-failed-toast:
+    surface: billing
+  build-plan-migration-learn-more-prefix:
+    surface: billing
+  build-plan-migration-monthly-price:
+    surface: billing
+  build-plan-migration-pricing-page-link:
+    surface: billing
+  build-plan-migration-reload-credits-benefit:
+    surface: billing
+  build-plan-migration-reload-option:
+    surface: billing
+  build-plan-migration-saml-sso-benefit:
+    surface: billing
+  build-plan-migration-zero-data-retention-benefit:
+    surface: billing
   close-ai-assistant-text:
     surface: agent_flow
   cloud-handoff-open-failed-text:
@@ -79,6 +134,23 @@ messages:
     surface: agent_flow
   drive-syncing-text:
     surface: drive
+  enable-auto-reload-cancel-button:
+    surface: billing
+  enable-auto-reload-enable-button:
+    surface: billing
+  enable-auto-reload-explanation-prefix:
+    surface: billing
+  enable-auto-reload-explanation-suffix:
+    surface: billing
+  enable-auto-reload-learn-more-link:
+    surface: billing
+  enable-auto-reload-success-toast:
+    surface: billing
+  enable-auto-reload-term:
+    surface: billing
+  enable-auto-reload-title:
+    surface: billing
+    screenshot_required: true
   focus-terminal-from-ai-text:
     surface: agent_flow
   foundry-drive-title:
@@ -96,13 +168,49 @@ messages:
   oauth-open-failed:
     surface: oauth
     screenshot_required: true
+  oauth-login-invalid-pasted-token:
+    surface: oauth
+  oauth-login-invalid-redirect-url:
+    surface: oauth
+  oauth-login-invalid-state:
+    surface: oauth
+  oauth-login-request-failed:
+    surface: oauth
+  oauth-login-troubleshooting-link:
+    surface: oauth
+  oauth-login-troubleshooting-prefix:
+    surface: oauth
+  oauth-signup-request-failed:
+    surface: oauth
   open-in-product-text:
     surface: drive
   paywall-access-to-prefix:
     surface: billing
+  paywall-bring-your-own-api-key:
+    surface: billing
   paywall-build-plan-includes-text:
     surface: billing
   paywall-build-plan-price-text:
+    surface: billing
+  paywall-business-plan-includes-current-plan-text:
+    surface: billing
+  paywall-business-plan-start-price-text:
+    surface: billing
+  paywall-cloud-agent-concurrent-limit-description:
+    surface: billing
+  paywall-cloud-agent-concurrent-limit-title:
+    surface: billing
+    screenshot_required: true
+  paywall-cloud-agent-concurrent-limit-upgrade-suffix:
+    surface: billing
+  paywall-cloud-agent-out-of-credits-description:
+    surface: billing
+  paywall-cloud-agent-out-of-credits-title:
+    surface: billing
+    screenshot_required: true
+  paywall-cloud-agent-out-of-credits-upgrade-suffix:
+    surface: billing
+  paywall-concurrent-cloud-agents-multiplier:
     surface: billing
   paywall-credits-per-month:
     surface: billing
@@ -119,6 +227,12 @@ messages:
     surface: billing
     screenshot_required: true
   paywall-reload-credits-link:
+    surface: billing
+  paywall-paid-plans-include-free-trial-text:
+    surface: billing
+  paywall-paid-plans-start-price-text:
+    surface: billing
+  paywall-sso-benefit:
     surface: billing
   paywall-upgrade-plan-button:
     surface: billing

@@ -1,4 +1,5 @@
 use anyhow::anyhow;
+use foundry_i18n::MessageKey;
 use lazy_static::lazy_static;
 use warp_core::features::FeatureFlag;
 use warp_core::ui::appearance::DEFAULT_COMMAND_PALETTE_FONT_SIZE;
@@ -32,6 +33,7 @@ use crate::editor::{
     EditorView, InteractionState, SingleLineEditorOptions, TextColors, TextOptions,
 };
 use crate::experiments::{AuthFlowInstructions, Experiment};
+use crate::localization;
 use crate::modal::MODAL_CORNER_RADIUS;
 use crate::network::NetworkStatus;
 use crate::server::telemetry::{AnonymousUserSignupEntrypoint, LoginEventSource, TelemetryEvent};
@@ -626,7 +628,12 @@ impl AuthViewBody {
         .finish()
     }
 
-    fn render_header(&self, appearance: &Appearance, ui_builder: &UiBuilder) -> Box<dyn Element> {
+    fn render_header(
+        &self,
+        appearance: &Appearance,
+        ui_builder: &UiBuilder,
+        app: &AppContext,
+    ) -> Box<dyn Element> {
         let header_styles = UiComponentStyles {
             font_family_id: Some(appearance.header_font_family()),
             font_color: Some(appearance.theme().active_ui_text_color().into()),
@@ -636,10 +643,12 @@ impl AuthViewBody {
         };
 
         let text = match self.variant {
-            AuthViewVariant::Initial => "Welcome to Nebutra Foundry!",
+            AuthViewVariant::Initial => localization::t(app, MessageKey::WelcomeSignupTitle),
             AuthViewVariant::RequireLoginCloseable
             | AuthViewVariant::HitDriveObjectLimitCloseable
-            | AuthViewVariant::ShareRequirementCloseable => "Sign up for Nebutra Foundry",
+            | AuthViewVariant::ShareRequirementCloseable => {
+                "Sign up for Nebutra Foundry".to_owned()
+            }
         };
 
         ui_builder
@@ -688,7 +697,7 @@ impl AuthViewBody {
         let logo = Container::new(self.render_logo_row(appearance, ui_builder))
             .with_margin_bottom(AUTH_MODAL_GAP)
             .finish();
-        let header = Container::new(self.render_header(appearance, ui_builder))
+        let header = Container::new(self.render_header(appearance, ui_builder, app))
             .with_margin_bottom(AUTH_MODAL_GAP)
             .finish();
         let sign_up_button = self.render_sign_up_button(is_anonymous, appearance, ui_builder);
@@ -992,9 +1001,9 @@ impl View for AuthViewBody {
         "AuthViewBody"
     }
 
-    fn accessibility_contents(&self, _: &AppContext) -> Option<AccessibilityContent> {
+    fn accessibility_contents(&self, app: &AppContext) -> Option<AccessibilityContent> {
         Some(AccessibilityContent::new(
-            "Welcome to Nebutra Foundry!",
+            localization::t(app, MessageKey::WelcomeSignupTitle),
             "Press enter to open your browser to Sign Up or Sign In.",
             WarpA11yRole::HelpRole,
         ))

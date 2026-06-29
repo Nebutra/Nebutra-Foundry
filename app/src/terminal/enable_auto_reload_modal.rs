@@ -1,6 +1,7 @@
 use std::sync::Arc;
 
 use enclose::enclose;
+use foundry_i18n::{MessageArgs, MessageKey};
 use itertools::Itertools as _;
 use markdown_parser::{FormattedText, FormattedTextFragment, FormattedTextLine};
 use warp_core::ui::appearance::Appearance;
@@ -15,6 +16,7 @@ use warpui::ui_components::components::{Coords, UiComponent as _, UiComponentSty
 use warpui::{AppContext, Element, Entity, SingletonEntity as _, View, ViewContext, ViewHandle};
 
 use crate::features::FeatureFlag;
+use crate::localization;
 use crate::menu::MenuItemFields;
 use crate::modal::{Modal, ModalEvent, MODAL_PADDING, MODAL_WIDTH};
 use crate::pricing::{PricingInfoModel, PricingInfoModelEvent};
@@ -73,52 +75,52 @@ impl EnableAutoReloadModalBody {
             },
         );
 
-        ctx.subscribe_to_model(
-            &UserWorkspaces::handle(ctx),
-            |me, _handle, event, ctx| {
-                match event {
-                    UserWorkspacesEvent::UpdateWorkspaceSettingsSuccess => {
-                        if me.update_workspace_settings_loading {
-                            me.update_workspace_settings_loading = false;
+        ctx.subscribe_to_model(&UserWorkspaces::handle(ctx), |me, _handle, event, ctx| {
+            match event {
+                UserWorkspacesEvent::UpdateWorkspaceSettingsSuccess => {
+                    if me.update_workspace_settings_loading {
+                        me.update_workspace_settings_loading = false;
 
-                            // Emit telemetry for successful auto-reload enablement
-                            let selected_credits = me
-                                .addon_credits_options
-                                .get(me.selected_denomination_index)
-                                .map(|option| option.credits);
-                            send_telemetry_from_ctx!(
-                                TelemetryEvent::AutoReloadModalClosed {
-                                    action: AutoReloadModalAction::EnabledAutoReload,
-                                    selected_credits,
-                                    banner_toggle_flag_enabled:
-                                        FeatureFlag::BuildPlanAutoReloadBannerToggle.is_enabled(),
-                                    post_purchase_modal_flag_enabled:
-                                        FeatureFlag::BuildPlanAutoReloadPostPurchaseModal.is_enabled(),
-                                },
-                                ctx
-                            );
+                        // Emit telemetry for successful auto-reload enablement
+                        let selected_credits = me
+                            .addon_credits_options
+                            .get(me.selected_denomination_index)
+                            .map(|option| option.credits);
+                        send_telemetry_from_ctx!(
+                            TelemetryEvent::AutoReloadModalClosed {
+                                action: AutoReloadModalAction::EnabledAutoReload,
+                                selected_credits,
+                                banner_toggle_flag_enabled:
+                                    FeatureFlag::BuildPlanAutoReloadBannerToggle.is_enabled(),
+                                post_purchase_modal_flag_enabled:
+                                    FeatureFlag::BuildPlanAutoReloadPostPurchaseModal.is_enabled(),
+                            },
+                            ctx
+                        );
 
-                            ctx.emit(EnableAutoReloadModalBodyEvent::ShowToast {
-                                message: "Auto-reload settings updated".to_string(),
-                                flavor: ToastFlavor::Success,
-                            });
-                            ctx.emit(EnableAutoReloadModalBodyEvent::Close);
-                        }
+                        ctx.emit(EnableAutoReloadModalBodyEvent::ShowToast {
+                            message: localization::t(ctx, MessageKey::EnableAutoReloadSuccessToast),
+                            flavor: ToastFlavor::Success,
+                        });
+                        ctx.emit(EnableAutoReloadModalBodyEvent::Close);
                     }
-                    UserWorkspacesEvent::UpdateWorkspaceSettingsRejected(_err) => {
-                        if me.update_workspace_settings_loading {
-                            me.update_workspace_settings_loading = false;
-                            ctx.emit(EnableAutoReloadModalBodyEvent::ShowToast {
-                                message: "Failed to enable auto-reload. Please try updating your settings in Billing & usage.".to_string(),
-                                flavor: ToastFlavor::Error,
-                            });
-                            ctx.notify();
-                        }
-                    }
-                    _ => {}
                 }
-            },
-        );
+                UserWorkspacesEvent::UpdateWorkspaceSettingsRejected(_err) => {
+                    if me.update_workspace_settings_loading {
+                        me.update_workspace_settings_loading = false;
+                        ctx.emit(EnableAutoReloadModalBodyEvent::ShowToast {
+                            message: localization::t(
+                                ctx,
+                                MessageKey::BuildPlanMigrationEnableAutoReloadFailedToast,
+                            ),
+                            flavor: ToastFlavor::Error,
+                        });
+                        ctx.notify();
+                    }
+                }
+                _ => {}
+            }
+        });
 
         let denomination_dropdown = ctx.add_typed_action_view(|ctx| {
             let mut dropdown = Dropdown::new(ctx);
@@ -153,10 +155,12 @@ impl EnableAutoReloadModalBody {
             .iter()
             .enumerate()
             .map(|(index, option)| {
-                let primary_text = format!(
-                    "${:.0} / {} credits",
-                    option.price_usd_cents as f32 / 100.,
-                    option.credits
+                let primary_text = localization::t_args(
+                    ctx,
+                    MessageKey::BuildPlanMigrationReloadOption,
+                    MessageArgs::new()
+                        .set_number("price", option.price_usd_cents / 100)
+                        .set_string("credits", option.credits.to_string()),
                 );
                 let discount_percent = if base_rate > 0.0 {
                     let actual_rate = option.rate();
@@ -213,16 +217,20 @@ impl EnableAutoReloadModalBody {
         });
     }
 
-    fn render_content(&self, appearance: &Appearance) -> Box<dyn Element> {
+    fn render_content(&self, appearance: &Appearance, app: &AppContext) -> Box<dyn Element> {
         let theme = appearance.theme();
         let explanation_fragments = vec![
-            FormattedTextFragment::plain_text("When enabled, "),
-            FormattedTextFragment::bold("auto-reload"),
-            FormattedTextFragment::plain_text(
-                " will automatically purchase your selected package when you run out. ",
-            ),
+            FormattedTextFragment::plain_text(format!(
+                "{} ",
+                localization::t(app, MessageKey::EnableAutoReloadExplanationPrefix)
+            )),
+            FormattedTextFragment::bold(localization::t(app, MessageKey::EnableAutoReloadTerm)),
+            FormattedTextFragment::plain_text(format!(
+                " {} ",
+                localization::t(app, MessageKey::EnableAutoReloadExplanationSuffix)
+            )),
             FormattedTextFragment::hyperlink(
-                "Learn more",
+                localization::t(app, MessageKey::EnableAutoReloadLearnMoreLink),
                 "https://docs.warp.dev/support-and-community/plans-and-billing/add-on-credits#id-2.-enable-auto-reload",
             ),
         ];
@@ -257,7 +265,7 @@ impl EnableAutoReloadModalBody {
             .finish()
     }
 
-    fn render_buttons(&self, appearance: &Appearance) -> Box<dyn Element> {
+    fn render_buttons(&self, appearance: &Appearance, app: &AppContext) -> Box<dyn Element> {
         let cancel_button = appearance
             .ui_builder()
             .button(
@@ -274,7 +282,10 @@ impl EnableAutoReloadModalBody {
                 }),
                 ..Default::default()
             })
-            .with_text_label("Cancel".to_string())
+            .with_text_label(localization::t(
+                app,
+                MessageKey::EnableAutoReloadCancelButton,
+            ))
             .build()
             .on_click(|ctx, _, _| {
                 ctx.dispatch_typed_action(Action::Cancel);
@@ -282,9 +293,9 @@ impl EnableAutoReloadModalBody {
             .finish();
 
         let button_text = if self.update_workspace_settings_loading {
-            "Saving...".to_string()
+            localization::t(app, MessageKey::BuildPlanMigrationButtonSaving)
         } else {
-            "Enable".to_string()
+            localization::t(app, MessageKey::EnableAutoReloadEnableButton)
         };
 
         let mut enable_button = appearance
@@ -344,7 +355,7 @@ impl View for EnableAutoReloadModalBody {
     fn render(&self, app: &AppContext) -> Box<dyn Element> {
         let appearance = Appearance::as_ref(app);
 
-        let content = Container::new(self.render_content(appearance))
+        let content = Container::new(self.render_content(appearance, app))
             .with_horizontal_padding(MODAL_PADDING)
             .with_margin_top(0.) // let the header padding handle the top margin
             .finish();
@@ -353,7 +364,7 @@ impl View for EnableAutoReloadModalBody {
             .with_border(Border::bottom(1.).with_border_fill(appearance.theme().outline()))
             .finish();
 
-        let buttons = Container::new(self.render_buttons(appearance))
+        let buttons = Container::new(self.render_buttons(appearance, app))
             .with_horizontal_padding(MODAL_PADDING)
             .with_vertical_padding(12.)
             .finish();
@@ -423,14 +434,17 @@ impl EnableAutoReloadModal {
         let body = ctx.add_typed_action_view(EnableAutoReloadModalBody::new);
 
         let modal = ctx.add_typed_action_view(|ctx| {
-            Modal::new(Some("Enable auto reload?".to_string()), body.clone(), ctx).with_body_style(
-                UiComponentStyles {
-                    // Padding of 0 here since we add a horizontal bar that needs to span the full width in the body
-                    // So we handle padding in the body itself
-                    padding: Some(Coords::uniform(0.)),
-                    ..Default::default()
-                },
+            Modal::new(
+                Some(localization::t(ctx, MessageKey::EnableAutoReloadTitle)),
+                body.clone(),
+                ctx,
             )
+            .with_body_style(UiComponentStyles {
+                // Padding of 0 here since we add a horizontal bar that needs to span the full width in the body
+                // So we handle padding in the body itself
+                padding: Some(Coords::uniform(0.)),
+                ..Default::default()
+            })
         });
 
         ctx.subscribe_to_view(&modal, |_, _, event, ctx| match event {

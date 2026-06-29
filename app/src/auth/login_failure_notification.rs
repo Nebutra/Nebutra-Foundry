@@ -1,3 +1,4 @@
+use foundry_i18n::MessageKey;
 use markdown_parser::{FormattedText, FormattedTextFragment, FormattedTextLine};
 use warpui::elements::{
     Border, ConstrainedBox, Container, CrossAxisAlignment, Flex, FormattedTextElement,
@@ -7,6 +8,7 @@ use warpui::ui_components::components::UiComponent;
 use warpui::{Action, AppContext, Element, SingletonEntity};
 
 use crate::appearance::Appearance;
+use crate::localization;
 
 const LOGIN_TROUBLESHOOTING_DOCS_URL: &str =
     "https://docs.warp.dev/support-and-community/troubleshooting-and-support/troubleshooting-login-issues";
@@ -22,14 +24,18 @@ pub enum LoginFailureReason {
 
 impl LoginFailureReason {
     /// Returns an error message to be presented to the user when login fails.
-    pub(crate) fn to_formatted_text(&self) -> FormattedText {
+    pub(crate) fn to_formatted_text(&self, ctx: &AppContext) -> FormattedText {
         fn with_troubleshooting_text(
             mut fragments: Vec<FormattedTextFragment>,
+            ctx: &AppContext,
         ) -> Vec<FormattedTextFragment> {
             fragments.extend([
-                FormattedTextFragment::plain_text(" Not the first time? See our "),
+                FormattedTextFragment::plain_text(format!(
+                    " {} ",
+                    localization::t(ctx, MessageKey::OauthLoginTroubleshootingPrefix)
+                )),
                 FormattedTextFragment::hyperlink(
-                    "troubleshooting docs",
+                    localization::t(ctx, MessageKey::OauthLoginTroubleshootingLink),
                     LOGIN_TROUBLESHOOTING_DOCS_URL,
                 ),
                 FormattedTextFragment::plain_text("."),
@@ -38,29 +44,38 @@ impl LoginFailureReason {
         }
         let fragments = match self {
             LoginFailureReason::InvalidRedirectUrl { was_pasted } => {
-                let text = if *was_pasted {
-                    "An invalid auth token was entered into the modal."
+                let key = if *was_pasted {
+                    MessageKey::OauthLoginInvalidPastedToken
                 } else {
-                    "Failed to log in. Try manually copying the auth token from the \
-                        authentication web page and pasting into the modal."
+                    MessageKey::OauthLoginInvalidRedirectUrl
                 };
-                with_troubleshooting_text(vec![FormattedTextFragment::plain_text(text)])
+                with_troubleshooting_text(
+                    vec![FormattedTextFragment::plain_text(localization::t(ctx, key))],
+                    ctx,
+                )
             }
-            LoginFailureReason::FailedUserAuthentication => {
-                with_troubleshooting_text(vec![FormattedTextFragment::plain_text(
-                    "Request to log in failed.",
-                )])
-            }
-            LoginFailureReason::FailedMintCustomToken => {
-                with_troubleshooting_text(vec![FormattedTextFragment::plain_text(
-                    "Request to sign up failed.",
-                )])
-            }
-            LoginFailureReason::InvalidStateParameter | LoginFailureReason::MissingStateParameter => {
-                with_troubleshooting_text(vec![FormattedTextFragment::plain_text(
-                    "The redirect URL pasted did not originate from this app. Please click the button below to try again.",
-                )])
-            }
+            LoginFailureReason::FailedUserAuthentication => with_troubleshooting_text(
+                vec![FormattedTextFragment::plain_text(localization::t(
+                    ctx,
+                    MessageKey::OauthLoginRequestFailed,
+                ))],
+                ctx,
+            ),
+            LoginFailureReason::FailedMintCustomToken => with_troubleshooting_text(
+                vec![FormattedTextFragment::plain_text(localization::t(
+                    ctx,
+                    MessageKey::OauthSignupRequestFailed,
+                ))],
+                ctx,
+            ),
+            LoginFailureReason::InvalidStateParameter
+            | LoginFailureReason::MissingStateParameter => with_troubleshooting_text(
+                vec![FormattedTextFragment::plain_text(localization::t(
+                    ctx,
+                    MessageKey::OauthLoginInvalidState,
+                ))],
+                ctx,
+            ),
         };
         FormattedText::new([FormattedTextLine::Line(fragments)])
     }
@@ -101,7 +116,7 @@ pub fn render<A: Action + Clone>(
             1.,
             Container::new(
                 FormattedTextElement::new(
-                    login_failure_reason.to_formatted_text(),
+                    login_failure_reason.to_formatted_text(ctx),
                     appearance.ui_font_size(),
                     appearance.ui_font_family(),
                     appearance.monospace_font_family(),

@@ -2,6 +2,7 @@ use std::any::Any;
 use std::collections::HashMap;
 use std::sync::Arc;
 
+use foundry_i18n::MessageKey;
 use futures::Future;
 use itertools::Itertools;
 use pathfinder_color::ColorU;
@@ -69,6 +70,7 @@ use crate::editor::{EditorView, Event as EditorEvent, SingleLineEditorOptions};
 use crate::env_vars::CloudEnvVarCollection;
 use crate::features::FeatureFlag;
 use crate::foundry_branding;
+use crate::localization;
 use crate::menu::{Event, Menu, MenuItem, MenuItemFields};
 use crate::network::NetworkStatus;
 use crate::notebooks::CloudNotebookModel;
@@ -97,8 +99,6 @@ use crate::workspaces::update_manager::TeamUpdateManager;
 use crate::workspaces::user_workspaces::UserWorkspaces;
 use crate::workspaces::workspace::WorkspaceUid;
 use crate::{report_if_error, send_telemetry_from_ctx, ObjectActions};
-
-const DRIVE_TITLE: &str = foundry_branding::DRIVE_NAME;
 
 // Team zero state consts
 const HINT_HORIZONTAL_PADDING: f32 = 18.;
@@ -2478,7 +2478,7 @@ impl DriveIndex {
         let text = Container::new(
             appearance
                 .ui_builder()
-                .span(DRIVE_TITLE.to_string())
+                .span(localization::t(app, MessageKey::BrandDriveName))
                 .with_style(UiComponentStyles {
                     font_family_id: Some(appearance.ui_font_family()),
                     font_size: Some(TITLE_FONT_SIZE),
@@ -2500,7 +2500,7 @@ impl DriveIndex {
         let mut title_right_side = Flex::row();
 
         if self.show_warp_drive_loading_icon && self.is_online(app) {
-            title_right_side.add_child(self.render_warp_drive_loading_icon(appearance));
+            title_right_side.add_child(self.render_warp_drive_loading_icon(appearance, app));
         }
 
         // Only show the global retry button if there are errored objects
@@ -2940,7 +2940,11 @@ impl DriveIndex {
         .finish()
     }
 
-    fn render_warp_drive_loading_icon(&self, appearance: &Appearance) -> Box<dyn warpui::Element> {
+    fn render_warp_drive_loading_icon(
+        &self,
+        appearance: &Appearance,
+        app: &AppContext,
+    ) -> Box<dyn warpui::Element> {
         // Use same padding as icon_button (4px) to center the icon within ICON_DIMENSIONS
         let icon_button_padding = (ICON_DIMENSIONS - LOADING_ICON_WIDTH) / 2.;
         let loading_icon = Container::new(
@@ -2961,6 +2965,7 @@ impl DriveIndex {
         .with_margin_right(4.)
         .finish();
 
+        let syncing_tooltip_text = localization::t(app, MessageKey::DriveSyncingText);
         let hoverable = Hoverable::new(
             self.mouse_state_handles
                 .warp_drive_initial_load_mouse_state
@@ -2970,7 +2975,7 @@ impl DriveIndex {
                 if mouse_state.is_hovered() {
                     let tooltip = appearance
                         .ui_builder()
-                        .tool_tip(String::from(foundry_branding::DRIVE_SYNCING_TEXT));
+                        .tool_tip(syncing_tooltip_text.clone());
 
                     stack.add_positioned_overlay_child(
                         tooltip.build().finish(),
@@ -3952,13 +3957,17 @@ impl DriveIndex {
             .with_cross_axis_alignment(CrossAxisAlignment::Start)
             .with_main_axis_alignment(MainAxisAlignment::SpaceBetween)
             .with_child(
-                Text::new_inline(DRIVE_TITLE.to_string(), appearance.ui_font_family(), 14.)
-                    .with_color(theme.main_text_color(background_color).into())
-                    .with_style(Properties {
-                        weight: warpui::fonts::Weight::Bold,
-                        ..Default::default()
-                    })
-                    .finish(),
+                Text::new_inline(
+                    localization::t(ctx, MessageKey::BrandDriveName),
+                    appearance.ui_font_family(),
+                    14.,
+                )
+                .with_color(theme.main_text_color(background_color).into())
+                .with_style(Properties {
+                    weight: warpui::fonts::Weight::Bold,
+                    ..Default::default()
+                })
+                .finish(),
             )
             .with_child(Shrinkable::new(1., Empty::new().finish()).finish())
             .with_child(close_icon_button)

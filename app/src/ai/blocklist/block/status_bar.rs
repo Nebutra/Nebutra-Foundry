@@ -1004,7 +1004,10 @@ fn render_agent_tip(tip: &AgentTip, app: &AppContext) -> Box<dyn Element> {
     let theme = appearance.theme();
 
     let tip_description = tip.description.clone();
-    let action_text = tip.action.clone().and_then(|action| action.display_text());
+    let action_text = tip
+        .action
+        .clone()
+        .and_then(|action| action.display_text(app));
 
     let mut fragments = tip.to_formatted_text(app);
 
