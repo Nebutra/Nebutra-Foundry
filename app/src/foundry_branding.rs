@@ -1,7 +1,16 @@
-pub(crate) const PRODUCT_SHORT_NAME: &str = "Foundry";
-pub(crate) const AI_ASSISTANT_NAME: &str = "Foundry AI";
-pub(crate) const DRIVE_NAME: &str = "Foundry Drive";
+pub(crate) const PRODUCT_SHORT_NAME: &str = foundry_i18n::en_us::BRAND_PRODUCT_SHORT_NAME;
+pub(crate) const AI_ASSISTANT_NAME: &str = foundry_i18n::en_us::BRAND_AI_ASSISTANT_NAME;
+pub(crate) const DRIVE_NAME: &str = foundry_i18n::en_us::BRAND_DRIVE_NAME;
 pub(crate) const ESSENTIALS_NAME: &str = "Foundry Essentials";
+pub(crate) const SETTINGS_ABOUT_PRODUCT_NAME: &str =
+    foundry_i18n::en_us::SETTINGS_ABOUT_PRODUCT_NAME;
+pub(crate) const SETTINGS_ABOUT_PRODUCT_DESCRIPTION: &str =
+    foundry_i18n::en_us::SETTINGS_ABOUT_PRODUCT_DESCRIPTION;
+pub(crate) const SETTINGS_ABOUT_VERSION_LABEL: &str =
+    foundry_i18n::en_us::SETTINGS_ABOUT_VERSION_LABEL;
+pub(crate) const SETTINGS_ABOUT_COPYRIGHT: &str = foundry_i18n::en_us::SETTINGS_ABOUT_COPYRIGHT;
+pub(crate) const SETTINGS_AGENT_TITLE: &str = foundry_i18n::en_us::SETTINGS_AGENT_TITLE;
+pub(crate) const FOUNDRY_DRIVE_TITLE: &str = foundry_i18n::en_us::FOUNDRY_DRIVE_TITLE;
 
 pub(crate) const ASK_AI_ASSISTANT_TEXT: &str = "Ask Foundry AI";
 pub(crate) const AI_ASSISTANT_ZERO_STATE_HELP_TEXT: &str =
@@ -94,8 +103,7 @@ pub(crate) const UPDATE_PLUGIN_AVAILABLE_TOOLTIP_TEXT: &str =
     "A new version of the Foundry plugin is available";
 pub(crate) const UPDATE_PLUGIN_INSTRUCTIONS_TOOLTIP_TEXT: &str =
     "View instructions to update the Foundry plugin";
-pub(crate) const PLUGIN_INSTALL_SUCCESS_TEXT: &str =
-    "Foundry plugin installed. Please restart the session to activate.";
+pub(crate) const PLUGIN_INSTALL_SUCCESS_TEXT: &str = foundry_i18n::en_us::PLUGIN_INSTALL_SUCCESS;
 pub(crate) const PLUGIN_UPDATE_SUCCESS_TEXT: &str =
     "Foundry plugin updated. Please restart the session to activate.";
 pub(crate) const PLUGIN_INSTALLING_TEXT: &str = "Installing Foundry plugin...";

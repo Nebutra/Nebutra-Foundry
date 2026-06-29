@@ -6,6 +6,7 @@ use std::rc::Rc;
 
 use ::settings::{Setting, SettingSection, ToggleableSetting};
 use enum_iterator::all;
+use foundry_i18n::{LocaleMetadata, LocaleRegistry, LocaleStatus};
 use warp_core::ui::theme::color::internal_colors;
 use warp_util::path::user_friendly_path;
 use warpui::elements::{
@@ -60,9 +61,9 @@ use crate::settings::{
     active_theme_kind, respect_system_theme, AIFontName, AppEditorSettings, CursorBlink,
     CursorBlinkEnabled, CursorDisplayType, EnforceMinimumContrast, FocusPaneOnHover, FontSettings,
     FontSettingsChangedEvent, GPUSettings, InputBoxType, InputModeSettings, InputModeState,
-    InputSettings, InputSettingsChangedEvent, MonospaceFontName, PaneSettings,
-    ShouldDimInactivePanes, ThemeSettings, UseSystemTheme, UseThinStrokes,
-    DEFAULT_MONOSPACE_FONT_NAME,
+    InputSettings, InputSettingsChangedEvent, LocalePreference, LocalizationSettings,
+    MonospaceFontName, PaneSettings, ShouldDimInactivePanes, ThemeSettings, UseSystemTheme,
+    UseThinStrokes, DEFAULT_MONOSPACE_FONT_NAME, SYSTEM_LOCALE_PREFERENCE,
 };
 use crate::terminal::block_list_viewport::InputMode;
 use crate::terminal::blockgrid_element::BlockGridElement;
@@ -498,6 +499,7 @@ pub enum AppearancePageAction {
         new_mode: InputMode,
         from_binding: bool,
     },
+    SetLocalePreference(String),
     SetInputType(InputBoxType),
     SetAppIcon(AppIcon),
     SetCursorType(CursorDisplayType),
@@ -560,6 +562,7 @@ pub struct AppearanceSettingsPageView {
     thin_strokes_dropdown: ViewHandle<Dropdown<AppearancePageAction>>,
     enforce_min_contrast_dropdown: ViewHandle<Dropdown<AppearancePageAction>>,
     input_mode_dropdown: ViewHandle<Dropdown<AppearancePageAction>>,
+    locale_preference_dropdown: ViewHandle<Dropdown<AppearancePageAction>>,
     input_type_radio_state: RadioButtonStateHandle,
     app_icon_dropdown: ViewHandle<Dropdown<AppearancePageAction>>,
     workspace_decorations_dropdown: ViewHandle<Dropdown<AppearancePageAction>>,
@@ -645,6 +648,7 @@ impl TypedActionView for AppearanceSettingsPageView {
                 new_mode,
                 from_binding,
             } => self.set_input_mode(*new_mode, *from_binding, ctx),
+            SetLocalePreference(locale) => self.set_locale_preference(locale, ctx),
             SetInputType(input_type) => self.set_input_type(*input_type, ctx),
             SetAppIcon(new_icon) => self.set_app_icon(*new_icon, ctx),
             SetCursorType(cursor_display_type) => self.set_cursor_type(*cursor_display_type, ctx),
@@ -999,6 +1003,19 @@ impl AppearanceSettingsPageView {
             };
             ctx.notify();
         });
+        ctx.subscribe_to_model(&LocalizationSettings::handle(ctx), |me, _, _, ctx| {
+            let current_value = LocalizationSettings::as_ref(ctx)
+                .locale_preference
+                .value()
+                .clone();
+            me.locale_preference_dropdown.update(ctx, |dropdown, ctx| {
+                dropdown.set_selected_by_action(
+                    AppearancePageAction::SetLocalePreference(current_value),
+                    ctx,
+                );
+            });
+            ctx.notify();
+        });
         ctx.subscribe_to_model(&TabSettings::handle(ctx), |me, _, event, ctx| {
             me.handle_tab_settings_event(event, ctx)
         });
@@ -1180,6 +1197,8 @@ impl AppearanceSettingsPageView {
             dropdown
         });
 
+        let locale_preference_dropdown = Self::build_locale_preference_dropdown(ctx);
+
         let app_icon_dropdown = ctx.add_typed_action_view(|ctx| {
             let mut dropdown = Dropdown::new(ctx);
             dropdown.set_top_bar_max_width(INPUT_MODE_DROPDOWN_WIDTH);
@@ -1289,6 +1308,7 @@ impl AppearanceSettingsPageView {
             font_weight_dropdown,
             thin_strokes_dropdown,
             input_mode_dropdown,
+            locale_preference_dropdown,
             input_type_radio_state,
             app_icon_dropdown,
             enforce_min_contrast_dropdown,
@@ -1330,6 +1350,11 @@ impl AppearanceSettingsPageView {
                 vec![Box::new(CustomAppIconWidget::default())],
             ));
         }
+
+        categories.push(Category::new(
+            foundry_i18n::en_us::SETTINGS_LOCALE_LABEL,
+            vec![Box::new(LocalePreferenceWidget)],
+        ));
 
         let window_settings = WindowSettings::as_ref(ctx);
         let mut window_settings_widgets: Vec<Box<dyn SettingsWidget<View = Self>>> = vec![];
@@ -2529,6 +2554,78 @@ impl AppearanceSettingsPageView {
 
             dropdown
         })
+    }
+
+    fn build_locale_preference_dropdown(
+        ctx: &mut ViewContext<Self>,
+    ) -> ViewHandle<Dropdown<AppearancePageAction>> {
+        ctx.add_typed_action_view(|ctx| {
+            let mut dropdown = Dropdown::new(ctx);
+            dropdown.set_top_bar_max_width(INPUT_MODE_DROPDOWN_WIDTH);
+            dropdown.set_menu_width(INPUT_MODE_DROPDOWN_WIDTH, ctx);
+
+            let current_value = LocalizationSettings::as_ref(ctx)
+                .locale_preference
+                .value()
+                .clone();
+            dropdown.set_items(Self::locale_preference_dropdown_items(), ctx);
+            dropdown.set_selected_by_action(
+                AppearancePageAction::SetLocalePreference(current_value),
+                ctx,
+            );
+
+            dropdown
+        })
+    }
+
+    fn locale_preference_dropdown_items() -> Vec<DropdownItem<AppearancePageAction>> {
+        let mut items = vec![DropdownItem::new(
+            foundry_i18n::en_us::SETTINGS_LOCALE_SYSTEM_DEFAULT.to_owned(),
+            AppearancePageAction::SetLocalePreference(SYSTEM_LOCALE_PREFERENCE.to_owned()),
+        )];
+
+        let Ok(registry) = LocaleRegistry::load_embedded() else {
+            return items;
+        };
+        let show_hidden = cfg!(debug_assertions);
+        items.extend(
+            registry
+                .all()
+                .filter(|metadata| {
+                    show_hidden
+                        || matches!(
+                            metadata.status,
+                            LocaleStatus::Production | LocaleStatus::Beta | LocaleStatus::Preview
+                        )
+                })
+                .map(|metadata| {
+                    DropdownItem::new(
+                        Self::locale_preference_dropdown_item_label(metadata, show_hidden),
+                        AppearancePageAction::SetLocalePreference(
+                            metadata.locale_id().as_str().to_owned(),
+                        ),
+                    )
+                }),
+        );
+        items
+    }
+
+    fn locale_preference_dropdown_item_label(
+        metadata: &LocaleMetadata,
+        show_hidden: bool,
+    ) -> String {
+        let mut label = format!("{} · {}", metadata.native_name, metadata.display_name);
+        if show_hidden && metadata.status == LocaleStatus::Hidden {
+            label.push_str(" · ");
+            label.push_str(foundry_i18n::en_us::SETTINGS_LOCALE_DEV_PSEUDO_LABEL);
+        }
+        label
+    }
+
+    fn set_locale_preference(&mut self, locale: &str, ctx: &mut ViewContext<Self>) {
+        LocalizationSettings::handle(ctx).update(ctx, |settings, ctx| {
+            report_if_error!(settings.locale_preference.set_value(locale.to_owned(), ctx));
+        });
     }
 
     fn handle_directory_color_add_picker_event(
@@ -5215,6 +5312,38 @@ impl SettingsWidget for ZoomLevelWidget {
             ),
             None,
             &view.zoom_level_dropdown,
+        )
+    }
+}
+
+struct LocalePreferenceWidget;
+
+impl SettingsWidget for LocalePreferenceWidget {
+    type View = AppearanceSettingsPageView;
+
+    fn search_terms(&self) -> &str {
+        "language locale localization i18n translation pseudo rtl"
+    }
+
+    fn render(
+        &self,
+        view: &Self::View,
+        appearance: &Appearance,
+        app: &AppContext,
+    ) -> Box<dyn Element> {
+        render_dropdown_item(
+            appearance,
+            foundry_i18n::en_us::SETTINGS_LOCALE_LABEL,
+            Some("Choose the language Foundry uses for localized product surfaces."),
+            None,
+            LocalOnlyIconState::for_setting(
+                LocalePreference::storage_key(),
+                LocalePreference::sync_to_cloud(),
+                &mut view.local_only_icon_tooltip_states.borrow_mut(),
+                app,
+            ),
+            None,
+            &view.locale_preference_dropdown,
         )
     }
 }

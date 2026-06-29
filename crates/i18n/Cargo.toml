@@ -1,0 +1,24 @@
+[package]
+name = "foundry_i18n"
+version = "0.1.0"
+edition = "2021"
+publish.workspace = true
+license.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "foundry-i18n-check"
+path = "src/bin/check.rs"
+
+[dependencies]
+fluent-bundle.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_yaml.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+unic-langid.workspace = true
+
+[dev-dependencies]

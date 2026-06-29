@@ -208,7 +208,8 @@ fn product_facing_settings_copy_uses_foundry_branding() {
     assert!(include_str!("ai_page.rs").contains("\"Foundry Agent\""));
     assert!(include_str!("warpify_page.rs").contains("Session enhancement"));
     assert!(include_str!("warp_drive_page.rs").contains("Foundry Drive"));
-    assert!(include_str!("about_page.rs").contains("Nebutra Foundry"));
+    assert!(include_str!("about_page.rs").contains("foundry_branding::SETTINGS_ABOUT_PRODUCT_NAME"));
+    assert!(include_str!("../../../resources/i18n/en-US/core.ftl").contains("Nebutra Foundry"));
     assert!(!include_str!("ai_page.rs").contains("Allow the Warp Agent"));
     assert!(!include_str!("about_page.rs").contains("warp-logo"));
     assert!(!include_str!("appearance_page.rs").contains("RadioButtonItem::text(\"Warp\")"));
@@ -225,6 +226,26 @@ fn product_facing_settings_copy_uses_foundry_branding() {
     assert!(!include_str!("privacy_page.rs").contains("Read Warp's privacy policy"));
     assert!(!include_str!("referrals_page.rs").contains("Invite a friend to Warp"));
     assert!(!include_str!("about_page.rs").contains("Copyright 2026 Warp"));
+}
+
+#[test]
+fn foundry_branding_compatibility_layer_is_catalog_backed() {
+    let source = include_str!("../foundry_branding.rs");
+
+    assert!(source.contains("foundry_i18n::en_us::BRAND_PRODUCT_SHORT_NAME"));
+    assert!(source.contains("foundry_i18n::en_us::SETTINGS_ABOUT_PRODUCT_NAME"));
+    assert!(source.contains("foundry_i18n::en_us::SETTINGS_AGENT_TITLE"));
+    assert!(source.contains("foundry_i18n::en_us::FOUNDRY_DRIVE_TITLE"));
+}
+
+#[test]
+fn appearance_page_locale_selector_is_registry_backed() {
+    let source = include_str!("appearance_page.rs");
+
+    assert!(source.contains("LocalizationSettings"));
+    assert!(source.contains("LocaleRegistry::load_embedded"));
+    assert!(source.contains("cfg!(debug_assertions)"));
+    assert!(source.contains("SetLocalePreference"));
 }
 
 #[test]

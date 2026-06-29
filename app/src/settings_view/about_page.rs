@@ -14,13 +14,8 @@ use super::settings_page::{
 use super::SettingsSection;
 use crate::appearance::Appearance;
 use crate::channel::ChannelState;
+use crate::foundry_branding;
 use crate::workspace::WorkspaceAction;
-
-const PRODUCT_NAME: &str = "Nebutra Foundry";
-const PRODUCT_DESCRIPTION: &str =
-    "Native Startup Agent OS for founder workflows from idea to execution.";
-const PRODUCT_COPYRIGHT: &str =
-    "Copyright 2026 Nebutra contributors. Portions copyright 2025 Denver Technologies, Inc.";
 
 pub struct AboutPageView {
     page: PageType<Self>,
@@ -86,19 +81,31 @@ impl SettingsWidget for AboutPageWidget {
         .with_height(52.)
         .finish();
 
-        let title = Text::new_inline(PRODUCT_NAME, ui_font_family, 24.)
-            .with_color(active_text_color)
-            .with_style(Properties::default().weight(Weight::Semibold))
-            .finish();
+        let title = Text::new_inline(
+            foundry_branding::SETTINGS_ABOUT_PRODUCT_NAME,
+            ui_font_family,
+            24.,
+        )
+        .with_color(active_text_color)
+        .with_style(Properties::default().weight(Weight::Semibold))
+        .finish();
 
-        let description = Text::new(PRODUCT_DESCRIPTION, ui_font_family, 13.)
-            .with_color(secondary_text_color)
-            .with_line_height_ratio(1.35)
-            .finish();
+        let description = Text::new(
+            foundry_branding::SETTINGS_ABOUT_PRODUCT_DESCRIPTION,
+            ui_font_family,
+            13.,
+        )
+        .with_color(secondary_text_color)
+        .with_line_height_ratio(1.35)
+        .finish();
 
-        let version_label = Text::new_inline("Version", ui_font_family, 12.)
-            .with_color(secondary_text_color)
-            .finish();
+        let version_label = Text::new_inline(
+            foundry_branding::SETTINGS_ABOUT_VERSION_LABEL,
+            ui_font_family,
+            12.,
+        )
+        .with_color(secondary_text_color)
+        .finish();
 
         let version_text = Text::new_inline(version.to_string(), ui_font_family, 13.)
             .with_color(active_text_color)
@@ -143,10 +150,14 @@ impl SettingsWidget for AboutPageWidget {
                         .with_child(version_row.finish())
                         .with_child(
                             Container::new(
-                                Text::new(PRODUCT_COPYRIGHT, ui_font_family, 11.)
-                                    .with_color(secondary_text_color)
-                                    .with_line_height_ratio(1.35)
-                                    .finish(),
+                                Text::new(
+                                    foundry_branding::SETTINGS_ABOUT_COPYRIGHT,
+                                    ui_font_family,
+                                    11.,
+                                )
+                                .with_color(secondary_text_color)
+                                .with_line_height_ratio(1.35)
+                                .finish(),
                             )
                             .with_margin_top(18.)
                             .with_horizontal_padding(16.)

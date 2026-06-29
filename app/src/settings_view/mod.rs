@@ -54,6 +54,7 @@ use crate::editor::{
     EditorView, Event as EditorEvent, PropagateAndNoOpNavigationKeys, SingleLineEditorOptions,
     TextColors, TextOptions,
 };
+use crate::foundry_branding;
 use crate::menu::{self, Menu, MenuItem, MenuItemFields};
 use crate::pane_group::focus_state::PaneFocusHandle;
 use crate::pane_group::pane::view;
@@ -285,9 +286,9 @@ impl Display for SettingsSection {
             SettingsSection::Keybindings => write!(f, "Keyboard shortcuts"),
             SettingsSection::SharedBlocks => write!(f, "Shared blocks"),
             SettingsSection::MCPServers => write!(f, "MCP Servers"),
-            SettingsSection::WarpDrive => write!(f, "Foundry Drive"),
+            SettingsSection::WarpDrive => write!(f, "{}", foundry_branding::FOUNDRY_DRIVE_TITLE),
             SettingsSection::Warpify => write!(f, "Session enhancement"),
-            SettingsSection::WarpAgent => write!(f, "Foundry Agent"),
+            SettingsSection::WarpAgent => write!(f, "{}", foundry_branding::SETTINGS_AGENT_TITLE),
             SettingsSection::AgentProfiles => write!(f, "Profiles"),
             SettingsSection::AgentMCPServers => write!(f, "MCP servers"),
             SettingsSection::Knowledge => write!(f, "Knowledge"),

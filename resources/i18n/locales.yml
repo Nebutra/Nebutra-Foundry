@@ -1,0 +1,217 @@
+locales:
+  - locale: en-US
+    display_name: English (US)
+    native_name: English (US)
+    status: production
+    market_tier: 0
+    direction: ltr
+    fallback_chain: [en-US]
+    font_stack: [Inter, "SF Pro Text", sans-serif]
+    coverage_required: 1.0
+  - locale: zh-CN
+    display_name: Chinese (Simplified)
+    native_name: 简体中文
+    status: production
+    market_tier: 0
+    direction: ltr
+    fallback_chain: [zh-CN, en-US]
+    font_stack: ["PingFang SC", "Microsoft YaHei", sans-serif]
+    coverage_required: 0.95
+  - locale: ja-JP
+    display_name: Japanese
+    native_name: 日本語
+    status: production
+    market_tier: 1
+    direction: ltr
+    fallback_chain: [ja-JP, en-US]
+    font_stack: ["Hiragino Sans", "Yu Gothic", sans-serif]
+    coverage_required: 0.95
+  - locale: ko-KR
+    display_name: Korean
+    native_name: 한국어
+    status: production
+    market_tier: 1
+    direction: ltr
+    fallback_chain: [ko-KR, en-US]
+    font_stack: ["Apple SD Gothic Neo", "Malgun Gothic", sans-serif]
+    coverage_required: 0.95
+  - locale: es-ES
+    display_name: Spanish (Spain)
+    native_name: Español (España)
+    status: production
+    market_tier: 1
+    direction: ltr
+    fallback_chain: [es-ES, es, en-US]
+    font_stack: [Inter, "SF Pro Text", sans-serif]
+    coverage_required: 0.95
+  - locale: es-419
+    display_name: Spanish (Latin America)
+    native_name: Español (Latinoamérica)
+    status: production
+    market_tier: 1
+    direction: ltr
+    fallback_chain: [es-419, es, en-US]
+    font_stack: [Inter, "SF Pro Text", sans-serif]
+    coverage_required: 0.95
+  - locale: pt-BR
+    display_name: Portuguese (Brazil)
+    native_name: Português (Brasil)
+    status: production
+    market_tier: 1
+    direction: ltr
+    fallback_chain: [pt-BR, pt, en-US]
+    font_stack: [Inter, "SF Pro Text", sans-serif]
+    coverage_required: 0.95
+  - locale: fr-FR
+    display_name: French
+    native_name: Français
+    status: production
+    market_tier: 1
+    direction: ltr
+    fallback_chain: [fr-FR, fr, en-US]
+    font_stack: [Inter, "SF Pro Text", sans-serif]
+    coverage_required: 0.95
+  - locale: de-DE
+    display_name: German
+    native_name: Deutsch
+    status: production
+    market_tier: 1
+    direction: ltr
+    fallback_chain: [de-DE, de, en-US]
+    font_stack: [Inter, "SF Pro Text", sans-serif]
+    coverage_required: 0.95
+  - locale: zh-TW
+    display_name: Chinese (Traditional)
+    native_name: 繁體中文
+    status: production
+    market_tier: 1
+    direction: ltr
+    fallback_chain: [zh-TW, zh-CN, en-US]
+    font_stack: ["PingFang TC", "Microsoft JhengHei", sans-serif]
+    coverage_required: 0.95
+  - locale: id-ID
+    display_name: Indonesian
+    native_name: Bahasa Indonesia
+    status: production
+    market_tier: 1
+    direction: ltr
+    fallback_chain: [id-ID, id, en-US]
+    font_stack: [Inter, "SF Pro Text", sans-serif]
+    coverage_required: 0.95
+  - locale: vi-VN
+    display_name: Vietnamese
+    native_name: Tiếng Việt
+    status: production
+    market_tier: 1
+    direction: ltr
+    fallback_chain: [vi-VN, vi, en-US]
+    font_stack: [Inter, "SF Pro Text", sans-serif]
+    coverage_required: 0.95
+  - locale: it-IT
+    display_name: Italian
+    native_name: Italiano
+    status: beta
+    market_tier: 2
+    direction: ltr
+    fallback_chain: [it-IT, it, en-US]
+    font_stack: [Inter, "SF Pro Text", sans-serif]
+    coverage_required: 0.8
+  - locale: nl-NL
+    display_name: Dutch
+    native_name: Nederlands
+    status: beta
+    market_tier: 2
+    direction: ltr
+    fallback_chain: [nl-NL, nl, en-US]
+    font_stack: [Inter, "SF Pro Text", sans-serif]
+    coverage_required: 0.8
+  - locale: pl-PL
+    display_name: Polish
+    native_name: Polski
+    status: beta
+    market_tier: 2
+    direction: ltr
+    fallback_chain: [pl-PL, pl, en-US]
+    font_stack: [Inter, "SF Pro Text", sans-serif]
+    coverage_required: 0.8
+  - locale: tr-TR
+    display_name: Turkish
+    native_name: Türkçe
+    status: beta
+    market_tier: 2
+    direction: ltr
+    fallback_chain: [tr-TR, tr, en-US]
+    font_stack: [Inter, "SF Pro Text", sans-serif]
+    coverage_required: 0.8
+  - locale: hi-IN
+    display_name: Hindi
+    native_name: हिन्दी
+    status: beta
+    market_tier: 2
+    direction: ltr
+    fallback_chain: [hi-IN, hi, en-US]
+    font_stack: ["Devanagari Sangam MN", "Noto Sans Devanagari", sans-serif]
+    coverage_required: 0.8
+  - locale: th-TH
+    display_name: Thai
+    native_name: ไทย
+    status: beta
+    market_tier: 2
+    direction: ltr
+    fallback_chain: [th-TH, th, en-US]
+    font_stack: ["Thonburi", "Noto Sans Thai", sans-serif]
+    coverage_required: 0.8
+  - locale: ru-RU
+    display_name: Russian
+    native_name: Русский
+    status: preview
+    market_tier: 3
+    direction: ltr
+    fallback_chain: [ru-RU, ru, en-US]
+    font_stack: [Inter, "SF Pro Text", sans-serif]
+    coverage_required: 0.6
+  - locale: uk-UA
+    display_name: Ukrainian
+    native_name: Українська
+    status: preview
+    market_tier: 3
+    direction: ltr
+    fallback_chain: [uk-UA, uk, en-US]
+    font_stack: [Inter, "SF Pro Text", sans-serif]
+    coverage_required: 0.6
+  - locale: ar-SA
+    display_name: Arabic
+    native_name: العربية
+    status: beta
+    market_tier: 3
+    direction: rtl
+    fallback_chain: [ar-SA, ar, en-US]
+    font_stack: ["Geeza Pro", "Noto Sans Arabic", sans-serif]
+    coverage_required: 0.8
+  - locale: he-IL
+    display_name: Hebrew
+    native_name: עברית
+    status: beta
+    market_tier: 3
+    direction: rtl
+    fallback_chain: [he-IL, he, en-US]
+    font_stack: ["New Peninim MT", "Noto Sans Hebrew", sans-serif]
+    coverage_required: 0.8
+  - locale: en-XA
+    display_name: Pseudo English Expansion
+    native_name: Pseudo English Expansion
+    status: hidden
+    market_tier: 9
+    direction: ltr
+    fallback_chain: [en-US]
+    font_stack: [Inter, "SF Pro Text", sans-serif]
+    coverage_required: 0.0
+  - locale: ar-XB
+    display_name: Pseudo RTL
+    native_name: Pseudo RTL
+    status: hidden
+    market_tier: 9
+    direction: rtl
+    fallback_chain: [en-US]
+    font_stack: ["Geeza Pro", "Noto Sans Arabic", sans-serif]
+    coverage_required: 0.0

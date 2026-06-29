@@ -1,0 +1,34 @@
+terms:
+  - term: Foundry
+    protected: true
+    note: Product short name. Do not translate.
+  - term: Nebutra Foundry
+    protected: true
+    note: Product full name. Do not translate.
+  - term: Foundry Agent
+    protected: true
+    note: Agent product surface. Keep Foundry locked, translate Agent only when reviewed.
+  - term: Foundry Drive
+    protected: true
+    note: Cloud/local workspace object store. Keep Foundry locked.
+  - term: Startup OS
+    protected: true
+    note: Category phrase for founder workflow operating system.
+  - term: workspace
+    protected: false
+    note: User work area or project context.
+  - term: agent
+    protected: false
+    note: AI worker that can plan, execute, and report.
+  - term: workflow
+    protected: false
+    note: Repeatable founder execution process.
+  - term: plan
+    protected: false
+    note: Execution plan or commercial subscription depending on surface metadata.
+  - term: credit
+    protected: false
+    note: Usage unit. Keep distinct from billing currency.
+  - term: cloud run
+    protected: false
+    note: Remote agent execution.

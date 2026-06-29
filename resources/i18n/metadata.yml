@@ -1,0 +1,56 @@
+defaults:
+  owner: product
+  tone: concise
+  legal_locked: false
+  experiment_safe: true
+  screenshot_required: false
+messages:
+  agent-flow-result-ready:
+    surface: agent_flow
+  agent-flow-start-button:
+    surface: agent_flow
+  agent-run-count:
+    surface: agent_flow
+  brand-ai-assistant-name:
+    surface: brand
+  brand-drive-name:
+    surface: brand
+  brand-product-short-name:
+    surface: brand
+  foundry-drive-title:
+    surface: drive
+    screenshot_required: true
+  oauth-open-failed:
+    surface: oauth
+    screenshot_required: true
+  plugin-install-success:
+    surface: plugin
+  settings-about-copyright:
+    surface: settings_about
+    legal_locked: true
+  settings-about-product-description:
+    surface: settings_about
+    screenshot_required: true
+  settings-about-product-name:
+    surface: settings_about
+    screenshot_required: true
+  settings-about-title:
+    surface: settings_about
+    screenshot_required: true
+  settings-about-version-label:
+    surface: settings_about
+  settings-agent-title:
+    surface: settings_agent
+    screenshot_required: true
+  settings-locale-dev-pseudo-label:
+    surface: settings_locale
+  settings-locale-label:
+    surface: settings_locale
+  settings-locale-system-default:
+    surface: settings_locale
+  upgrade-title:
+    surface: billing
+    screenshot_required: true
+  welcome-signup-title:
+    surface: onboarding
+    screenshot_required: true
